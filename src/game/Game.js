@@ -32,10 +32,16 @@ import { VFXSystem } from './VFX.js';
 import { AudioEngine } from './AudioEngine.js';
 import { CameraRig } from './CameraRig.js';
 import { HUD } from './HUD.js';
+import { CrazyGamesService } from './CrazyGamesSDK.js';
 
 export class DarjeelingGame {
   constructor(canvas, hudRoot) {
     this.canvas = canvas;
+    this.cg = new CrazyGamesService();
+    this.userMuted = false;
+    this.platformMuted = false;
+    this.adMuted = false;
+    this.adPaused = false;
     this.music = new MusicManager();
     this.foley = new FoleyAudio();
     this.music.onTrackChange = (tr) => {
@@ -63,9 +69,12 @@ export class DarjeelingGame {
       onCycleTime: () => this.cycleTime(),
       onCycleBike: () => this.cycleBike(),
       onToggleCamera: () => this.toggleCamera(),
+      onToggleIgnition: () => this.toggleIgnition(),
+      onInteract: () => this.handleInteract(),
       onToggleMute: () => this.toggleMute(),
       onTogglePause: () => this.togglePause(),
       onResume: () => this.setState('playing'),
+      onRewardedBoost: () => this.requestRewardedBoost(),
       onBackToTitle: () => this.returnToTitle(),
       onHorn: () => this.triggerHorn(),
       onToggleHeadlight: () => this.toggleHeadlight(),
@@ -124,9 +133,37 @@ export class DarjeelingGame {
     });
     // Trimmed 98s custom home theme song plays on landing page (auto or on first click)
     this.music.setCustomHomeSong('/audio/songs/home.m4a', 'Dard-e-Dil (Home Theme)');
+    // Initialize official CrazyGames SDK v3 asynchronously (safe offline / on localhost!)
+    this._initCrazyGames();
 
     this._loop = this._loop.bind(this);
     requestAnimationFrame(this._loop);
+  }
+
+  async _initCrazyGames() {
+    const res = await this.cg.init((settings) => {
+      if (settings && typeof settings.muteAudio === 'boolean') {
+        this.platformMuted = settings.muteAudio;
+        this._applyEffectiveMute();
+      }
+    });
+    // Send official loadingStart -> loadingStop pair once scene is ready
+    this.cg.loadingStart();
+    requestAnimationFrame(() => {
+      this.cg.loadingStop();
+    });
+    if (res?.ok && this.cg.isAudioMutedByPlatform()) {
+      this.platformMuted = true;
+      this._applyEffectiveMute();
+    }
+  }
+
+  _applyEffectiveMute() {
+    const effective = this.platformMuted || this.adMuted || this.userMuted;
+    this.audio.setMuted(effective);
+    this.foley.setMuted(effective);
+    this.music.setMuted(effective);
+    this.hud.setMutedUI(effective);
   }
 
   _locationConfig(id = this.activeLocation) {
@@ -144,10 +181,31 @@ export class DarjeelingGame {
 
   _bindEvents() {
     const unlockHomeSong = () => {
-      if (this.state === 'title') this.music.resumeCustomIfPaused();
+      if (this.state === 'title' && !this.platformMuted && !this.adMuted && !this.userMuted) {
+        this.music.resumeCustomIfPaused();
+      }
     };
     window.addEventListener('pointerdown', unlockHomeSong, { passive: true });
     window.addEventListener('keydown', unlockHomeSong, { passive: true });
+
+    // Pause gameplay & mute audio cleanly when browser tab loses visibility
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        this._wasPlayingBeforeHide = this.state === 'playing';
+        if (this._wasPlayingBeforeHide) this.cg.gameplayStop();
+        this.adMuted = true;
+        this._applyEffectiveMute();
+      } else {
+        if (!this.cg.adInProgress) {
+          this.adMuted = false;
+          this._applyEffectiveMute();
+          if (this._wasPlayingBeforeHide && this.state === 'playing') {
+            this.cg.gameplayStart();
+          }
+        }
+        this._wasPlayingBeforeHide = false;
+      }
+    });
 
     window.addEventListener('resize', () => {
       const w = window.innerWidth;
@@ -275,17 +333,32 @@ export class DarjeelingGame {
   pickLocation(locId) {
     if (this.activeLocation === locId) return;
     const prevS = this.state === 'playing' ? Math.max(112, this.physics.s) : 112;
-    this._buildWorld(locId, this.activeTime, this.activeBikeType, prevS);
-    const loc = this._locationConfig(locId);
-    this.hud.updateSelection({
-      locationId: this.activeLocation,
-      timeId: this.activeTime,
-      bikeType: this.activeBikeType,
-      liveryId: this.selectedLivery.id,
-    });
-    if (this.state === 'playing') {
-      this.hud.showToast(`${loc.name} · ${loc.subtitle}`);
+    const wasPlaying = this.state === 'playing';
+    const switchWorld = () => {
+      this._buildWorld(locId, this.activeTime, this.activeBikeType, prevS);
+      const loc = this._locationConfig(locId);
+      this.hud.updateSelection({
+        locationId: this.activeLocation,
+        timeId: this.activeTime,
+        bikeType: this.activeBikeType,
+        liveryId: this.selectedLivery.id,
+      });
+      if (wasPlaying) {
+        this.hud.showToast(`${loc.name} · ${loc.subtitle}`);
+      }
+    };
+
+    if (wasPlaying && this.totalDistanceM > 200 && this.cg.isAvailable()) {
+      const requested = this.cg.requestMidgameAd({
+        onPause: () => this._pauseForAd(),
+        onResume: () => {
+          this._resumeAfterAd(true);
+          switchWorld();
+        },
+      });
+      if (requested) return;
     }
+    switchWorld();
   }
 
   pickTime(timeId) {
@@ -365,6 +438,7 @@ export class DarjeelingGame {
     this.hud.startRideHUD(loc, this.activeBikeType);
     this.music.setMode(this.mood.musicMode || 'dawn');
     this.hud.setNowPlaying(this.music.currentTrack());
+    this._applyEffectiveMute();
     if (this.activeBikeType !== 'mtb') {
       this.audio.playIgnition();
     }
@@ -372,22 +446,79 @@ export class DarjeelingGame {
   }
 
   returnToTitle() {
-    this.audio.setEngineOn(false);
-    this.hud.showSettings(false);
-    this._buildWorld(this.activeLocation, this.activeTime, this.activeBikeType, 112);
-    this.setState('title');
-    this.music.resumeCustomIfPaused(true);
-    this.hud.showTitle({
-      locationId: this.activeLocation,
-      timeId: this.activeTime,
-      bikeType: this.activeBikeType,
-      liveryId: this.selectedLivery.id,
+    const didRideEnough = this.totalDistanceM > 300;
+    const goHome = () => {
+      this.audio.setEngineOn(false);
+      this.hud.showSettings(false);
+      this._buildWorld(this.activeLocation, this.activeTime, this.activeBikeType, 112);
+      this.setState('title');
+      if (!this.platformMuted && !this.adMuted && !this.userMuted) {
+        this.music.resumeCustomIfPaused(true);
+      }
+      this.hud.showTitle({
+        locationId: this.activeLocation,
+        timeId: this.activeTime,
+        bikeType: this.activeBikeType,
+        liveryId: this.selectedLivery.id,
+      });
+    };
+
+    this.cg.gameplayStop();
+    if (didRideEnough && this.cg.isAvailable()) {
+      const requested = this.cg.requestMidgameAd({
+        onPause: () => this._pauseForAd(),
+        onResume: () => {
+          this._resumeAfterAd(false);
+          goHome();
+        },
+      });
+      if (requested) return;
+    }
+    goHome();
+  }
+
+  _pauseForAd() {
+    this.adPaused = true;
+    this.adMuted = true;
+    this.keys = {};
+    this.touchInput = { forward: false, brake: false, left: false, right: false, boost: false };
+    this._applyEffectiveMute();
+  }
+
+  _resumeAfterAd(resumeGameplay = false) {
+    this.adPaused = false;
+    this.adMuted = false;
+    this._applyEffectiveMute();
+    if (resumeGameplay && this.state === 'playing') {
+      this.cg.gameplayStart();
+    }
+  }
+
+  requestRewardedBoost() {
+    const wasPaused = this.state === 'paused';
+    this.cg.requestRewardedAd({
+      onPause: () => this._pauseForAd(),
+      onReward: () => {
+        if (this.physics) this.physics.stamina = 1.0;
+        this.hud.showToast('Reward granted: Full Boost Refilled!');
+      },
+      onUnavailable: (msg) => {
+        this.hud.showToast(msg || 'No ad available right now — keep riding!');
+      },
+      onResume: () => {
+        this._resumeAfterAd(!wasPaused);
+      },
     });
   }
 
   setState(next) {
     this.state = next;
     this.hud.showPause(next === 'paused');
+    if (next === 'playing' && !this.adPaused && !this.cg.adInProgress) {
+      this.cg.gameplayStart();
+    } else {
+      this.cg.gameplayStop();
+    }
   }
 
   togglePause() {
@@ -420,11 +551,12 @@ export class DarjeelingGame {
 
   toggleMute() {
     this._ensureAudioAttached();
-    const next = !this.audio.muted;
-    this.audio.setMuted(next);
-    this.foley.setMuted(next);
-    this.music.setMuted(next);
-    this.hud.setMutedUI(next);
+    if (this.platformMuted) {
+      this.hud.showToast('Audio muted by CrazyGames');
+      return;
+    }
+    this.userMuted = !this.userMuted;
+    this._applyEffectiveMute();
   }
 
   nextMusicTrack() {
@@ -540,7 +672,7 @@ export class DarjeelingGame {
     this.lastFrame = now;
     this.elapsedTime += dt;
 
-    if (this.state === 'paused') {
+    if (this.state === 'paused' || this.adPaused) {
       this.audio.update(this.activeBikeType, this.lastPhysState, false);
       this.composer.render();
       return;

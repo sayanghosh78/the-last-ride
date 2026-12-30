@@ -116,6 +116,7 @@ export class HUD {
             <button class="icon-btn" id="btn-bike" title="Swap Bike (B)">BIKE</button>
             <button class="music-pill" id="btn-next-track" title="Switch Song (N)">♫ <span id="hud-track-name">Darjeeling Ko Bihana</span></button>
             <button class="icon-btn" id="btn-cam" title="Switch Camera (C)">CAM</button>
+            <button class="icon-btn" id="btn-eng" title="Ignition On/Off (K)">ENG</button>
             <button class="icon-btn" id="btn-lamp" title="Headlight (L)">LAMP</button>
             <button class="icon-btn" id="btn-horn" title="Horn (H)">HORN</button>
             <button class="icon-btn" id="btn-mute" title="Mute (M)">SFX</button>
@@ -123,7 +124,7 @@ export class HUD {
           </div>
         </div>
 
-        <div class="interact-prompt hidden" id="interact-prompt">[F] Get Off Bike</div>
+        <button class="interact-prompt hidden" id="interact-prompt" type="button">[F] Get Off Bike</button>
 
         <div class="hud-bottom">
           <div class="cluster">
@@ -146,12 +147,13 @@ export class HUD {
 
         <div class="touch-controls">
           <div class="touch-left">
-            <button class="touch-btn" data-touch="left">◀</button>
-            <button class="touch-btn" data-touch="right">▶</button>
+            <button class="touch-btn" data-touch="left" type="button" aria-label="Steer Left">◀</button>
+            <button class="touch-btn" data-touch="right" type="button" aria-label="Steer Right">▶</button>
           </div>
           <div class="touch-right">
-            <button class="touch-btn touch-brake" data-touch="brake">BRK</button>
-            <button class="touch-btn touch-gas" data-touch="forward">GAS</button>
+            <button class="touch-btn touch-boost" data-touch="boost" type="button" aria-label="Boost">NOS</button>
+            <button class="touch-btn touch-brake" data-touch="brake" type="button" aria-label="Brake">BRK</button>
+            <button class="touch-btn touch-gas" data-touch="forward" type="button" aria-label="Accelerate">GAS</button>
           </div>
         </div>
       </section>
@@ -212,6 +214,7 @@ export class HUD {
           <p class="modal-sub">Switch locations, bikes, or Day/Night anytime without losing flow.</p>
           <div class="modal-actions">
             <button class="btn-primary" id="btn-resume">Resume Ride</button>
+            <button class="btn-ghost" id="btn-reward-boost">⚡ Full Boost (Ad)</button>
             <button class="btn-ghost" id="btn-pause-settings">Settings</button>
             <button class="btn-ghost" id="btn-title">Home Menu</button>
           </div>
@@ -262,13 +265,16 @@ export class HUD {
     this.root.querySelector('#btn-loc').addEventListener('click', () => this.cb.onCycleLocation());
     this.root.querySelector('#btn-bike').addEventListener('click', () => this.cb.onCycleBike());
     this.root.querySelector('#btn-cam').addEventListener('click', () => this.cb.onToggleCamera());
+    this.root.querySelector('#btn-eng').addEventListener('click', () => this.cb.onToggleIgnition?.());
     this.root.querySelector('#btn-next-track').addEventListener('click', () => this.cb.onNextTrack());
     this.root.querySelector('#btn-lamp').addEventListener('click', () => this.cb.onToggleHeadlight());
+    this.root.querySelector('#interact-prompt').addEventListener('click', () => this.cb.onInteract?.());
     this.root.querySelector('#btn-horn').addEventListener('click', () => this.cb.onHorn());
     this.root.querySelector('#btn-mute').addEventListener('click', () => this.cb.onToggleMute());
     this.root.querySelector('#btn-title-mute').addEventListener('click', () => this.cb.onToggleMute());
     this.root.querySelector('#btn-pause').addEventListener('click', () => this.cb.onTogglePause());
     this.root.querySelector('#btn-resume').addEventListener('click', () => this.cb.onResume());
+    this.root.querySelector('#btn-reward-boost').addEventListener('click', () => this.cb.onRewardedBoost?.());
     this.root.querySelector('#btn-title').addEventListener('click', () => this.cb.onBackToTitle());
 
     this.root.querySelector('#set-master').addEventListener('input', (e) => this.cb.onMixerChange('master', Number(e.target.value) / 100));
@@ -297,12 +303,22 @@ export class HUD {
 
     this.root.querySelectorAll('[data-touch]').forEach((btn) => {
       const key = btn.dataset.touch;
-      const on = (e) => { e.preventDefault(); this.cb.onTouchInput(key, true); };
-      const off = (e) => { e.preventDefault(); this.cb.onTouchInput(key, false); };
+      const on = (e) => {
+        e.preventDefault();
+        btn.classList.add('pressed');
+        try { btn.setPointerCapture?.(e.pointerId); } catch { /* ignore */ }
+        this.cb.onTouchInput(key, true);
+      };
+      const off = (e) => {
+        e.preventDefault();
+        btn.classList.remove('pressed');
+        this.cb.onTouchInput(key, false);
+      };
       btn.addEventListener('pointerdown', on);
       btn.addEventListener('pointerup', off);
-      btn.addEventListener('pointerleave', off);
       btn.addEventListener('pointercancel', off);
+      btn.addEventListener('lostpointercapture', off);
+      btn.addEventListener('contextmenu', (e) => e.preventDefault());
     });
   }
 
