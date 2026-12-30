@@ -109,108 +109,166 @@ function buildPlateTexture(text = 'WB 74\nJ 4208') {
   return tex;
 }
 
-// First-person articulated hands + forearms wrapped DIRECTLY onto steerGroup grips!
+// First-person sculpted gloved hands + forearms gripping the handlebar ergonomically
+// with wrist throttle-twist, smooth lever-squeeze fingers, switchgear pods & breathing!
 function buildFPVHands(isMTB = false) {
   const group = new THREE.Group();
   const sleeveMat = new THREE.MeshStandardMaterial({
-    color: isMTB ? '#2f5e5b' : '#41392c',
-    roughness: 0.86,
+    color: isMTB ? '#2a5250' : '#3a3228',
+    roughness: 0.88,
   });
   const cuffMat = new THREE.MeshStandardMaterial({
-    color: isMTB ? '#1c2426' : '#2a2219',
-    roughness: 0.78,
+    color: isMTB ? '#182022' : '#231b14',
+    roughness: 0.72,
   });
-  const gloveMat = new THREE.MeshStandardMaterial({
-    color: isMTB ? '#222529' : '#3d2415',
-    roughness: 0.68,
+  const gloveMat = new THREE.MeshPhysicalMaterial({
+    color: isMTB ? '#1f2327' : '#3a2214',
+    roughness: 0.56,
+    clearcoat: 0.18,
   });
   const knuckleMat = new THREE.MeshStandardMaterial({
-    color: isMTB ? '#d95b26' : '#21150e',
-    roughness: 0.55,
+    color: isMTB ? '#c95b2a' : '#1b120c',
+    roughness: 0.42,
+    metalness: 0.18,
+  });
+  const stitchMat = new THREE.MeshStandardMaterial({
+    color: '#c9a672',
+    roughness: 0.82,
   });
   const brassMat = new THREE.MeshStandardMaterial({
-    color: '#d4a656',
-    metalness: 0.88,
-    roughness: 0.25,
+    color: '#d9a854',
+    metalness: 0.9,
+    roughness: 0.22,
+  });
+  const switchBodyMat = new THREE.MeshStandardMaterial({
+    color: '#181c20',
+    roughness: 0.55,
+    metalness: 0.35,
   });
 
   const fingerGroups = [];
+  const handGroups = [];
+  const forearmGroups = [];
 
   for (const s of [-1, 1]) {
     const gripPos = isMTB
-      ? new THREE.Vector3(s * 0.32, 0.11, -0.07)
-      : new THREE.Vector3(s * 0.33, 0.14, 0.02);
-    const shoulderOffset = isMTB
-      ? new THREE.Vector3(s * 0.44, -0.08, 0.34)
-      : new THREE.Vector3(s * 0.45, -0.09, 0.38);
+      ? new THREE.Vector3(s * 0.31, 0.11, -0.07)
+      : new THREE.Vector3(s * 0.32, 0.14, 0.02);
+    const elbowOffset = isMTB
+      ? new THREE.Vector3(s * 0.48, -0.09, 0.34)
+      : new THREE.Vector3(s * 0.49, -0.1, 0.37);
 
-    // Forearm capsule spanning cleanly from shoulder direction to wrist right behind grip
-    const wrist = gripPos.clone().add(new THREE.Vector3(s * 0.015, -0.01, 0.075));
-    const dir = wrist.clone().sub(shoulderOffset);
-    const len = dir.length();
-    const forearm = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.039, 0.052, len, 12),
-      sleeveMat
-    );
-    forearm.position.copy(shoulderOffset).addScaledVector(dir, 0.5);
-    forearm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
-    group.add(forearm);
-
-    // Jacket cuff ring + subtle wristwatch on left wrist
-    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.043, 0.043, 0.045, 12), cuffMat);
-    cuff.position.copy(wrist).addScaledVector(dir.clone().normalize(), -0.03);
-    cuff.quaternion.copy(forearm.quaternion);
-    group.add(cuff);
-
-    if (s === -1) {
-      const watch = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.014, 14), brassMat);
-      watch.position.copy(wrist).add(new THREE.Vector3(-0.01, 0.032, 0.025));
-      watch.rotation.z = 0.25;
-      group.add(watch);
-      const face = new THREE.Mesh(
-        new THREE.CircleGeometry(0.017, 14),
-        new THREE.MeshBasicMaterial({ color: '#1b2024' })
+    // Handlebar switchgear pod directly inboard of each grip (classic kill switch / horn!)
+    if (!isMTB) {
+      const pod = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.056, 0.058), switchBodyMat);
+      pod.position.set(s * 0.235, 0.142, 0.02);
+      group.add(pod);
+      const btn = new THREE.Mesh(
+        new THREE.BoxGeometry(0.018, 0.016, 0.022),
+        new THREE.MeshBasicMaterial({ color: s === 1 ? '#d94232' : '#e0a938' })
       );
-      face.position.copy(watch.position).add(new THREE.Vector3(0, 0.008, 0));
-      face.rotation.x = -Math.PI * 0.5;
-      group.add(face);
+      btn.position.set(s * 0.235, 0.168, 0.04);
+      group.add(btn);
     }
 
-    // Palm / back of gloved hand resting firmly on grip
+    // Dynamic forearm pivot anchored smoothly behind the wrist
+    const wrist = gripPos.clone().add(new THREE.Vector3(s * 0.02, -0.012, 0.072));
+    const dir = wrist.clone().sub(elbowOffset);
+    const len = dir.length();
+    const armPivot = new THREE.Group();
+    const forearm = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.044, Math.max(0.18, len - 0.08), 8, 14),
+      sleeveMat
+    );
+    forearm.position.copy(elbowOffset).addScaledVector(dir, 0.5);
+    forearm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+    armPivot.add(forearm);
+
+    // Tapered leather jacket cuff + stitched welt band
+    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.046, 0.055, 16), cuffMat);
+    cuff.position.copy(wrist).addScaledVector(dir.clone().normalize(), -0.028);
+    cuff.quaternion.copy(forearm.quaternion);
+    armPivot.add(cuff);
+
+    const welt = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.004, 6, 16), stitchMat);
+    welt.position.copy(wrist).addScaledVector(dir.clone().normalize(), -0.004);
+    welt.quaternion.copy(forearm.quaternion);
+    welt.rotateX(Math.PI * 0.5);
+    armPivot.add(welt);
+
+    // Detailed wristwatch on left wrist (visible in FPV!)
+    if (s === -1) {
+      const watch = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 18), brassMat);
+      watch.position.copy(wrist).add(new THREE.Vector3(-0.006, 0.036, 0.018));
+      watch.rotation.z = 0.22;
+      armPivot.add(watch);
+      const face = new THREE.Mesh(
+        new THREE.CircleGeometry(0.0175, 18),
+        new THREE.MeshBasicMaterial({ color: '#14191e' })
+      );
+      face.position.copy(watch.position).add(new THREE.Vector3(0, 0.007, 0));
+      face.rotation.x = -Math.PI * 0.5;
+      armPivot.add(face);
+      const handTick = new THREE.Mesh(
+        new THREE.BoxGeometry(0.002, 0.002, 0.012),
+        new THREE.MeshBasicMaterial({ color: '#f0b864' })
+      );
+      handTick.position.copy(face.position).add(new THREE.Vector3(0.002, 0.001, -0.003));
+      handTick.rotation.y = 0.6;
+      armPivot.add(handTick);
+    }
+
+    group.add(armPivot);
+    forearmGroups.push(armPivot);
+
+    // Sculpted gloved hand pivot aligned RIGHT ON the handlebar grip centerline (for realistic twist!)
     const hand = new THREE.Group();
     hand.position.copy(gripPos);
+    hand.rotation.y = s * -0.1; // Slight ergonomic inward wrist angle
 
-    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.044, 0.088), gloveMat);
-    palm.position.set(0, 0.022, 0.026);
+    // Contoured rounded palm back (replaces flat blocky box!)
+    const palm = new THREE.Mesh(new THREE.CapsuleGeometry(0.028, 0.056, 8, 14), gloveMat);
+    palm.rotation.z = Math.PI * 0.5;
+    palm.scale.set(0.86, 1.0, 1.32);
+    palm.position.set(0, 0.02, 0.028);
     hand.add(palm);
 
-    const knuckleBar = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.02, 0.028), knuckleMat);
-    knuckleBar.position.set(0, 0.042, 0.002);
+    // Molded carbon/leather knuckle guard ridge
+    const knuckleBar = new THREE.Mesh(new THREE.CapsuleGeometry(0.013, 0.068, 6, 12), knuckleMat);
+    knuckleBar.rotation.z = Math.PI * 0.5;
+    knuckleBar.position.set(0, 0.038, 0.003);
     hand.add(knuckleBar);
 
-    // Thumb wrapped inward around grip
-    const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 0.038, 4, 6), gloveMat);
-    thumb.position.set(-s * 0.052, 0.012, 0.008);
-    thumb.rotation.z = s * 0.85;
+    // Stitched leather wrist strap tab
+    const strap = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.01, 0.022), stitchMat);
+    strap.position.set(0, 0.026, 0.06);
+    hand.add(strap);
+
+    // Thumb curled naturally inward UNDER the handlebar grip
+    const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.0115, 0.042, 6, 10), gloveMat);
+    thumb.position.set(-s * 0.048, -0.002, 0.004);
+    thumb.rotation.set(0.28, 0, s * 1.05);
     hand.add(thumb);
 
-    // 4 curled fingers gripping forward around handlebar + brake/clutch lever!
+    // 4 sculpted articulated fingers curling smoothly AROUND the front of the grip & lever
     const fingers = new THREE.Group();
-    fingers.position.set(0, 0.022, -0.012);
+    fingers.position.set(0, 0.022, -0.016);
+    const lengths = [0.048, 0.055, 0.052, 0.043];
     for (let f = 0; f < 4; f++) {
-      const fx = -0.034 + f * 0.023;
-      const fin = new THREE.Mesh(new THREE.CapsuleGeometry(0.0105, 0.048, 4, 6), gloveMat);
-      fin.position.set(fx, -0.012, -0.02);
-      fin.rotation.x = 0.88;
+      const fx = (-0.035 + f * 0.0235) * (s === 1 ? 1 : -1);
+      const fin = new THREE.Mesh(new THREE.CapsuleGeometry(0.0102, lengths[f], 6, 10), gloveMat);
+      fin.position.set(fx, -0.018, -0.018);
+      fin.rotation.x = 1.08;
       fingers.add(fin);
     }
     hand.add(fingers);
     fingerGroups.push(fingers);
+    handGroups.push(hand);
     group.add(hand);
   }
 
   group.visible = false;
-  return { group, fingerGroups };
+  return { group, fingerGroups, handGroups, forearmGroups };
 }
 
 function buildRider(isMTB = false) {
@@ -703,6 +761,16 @@ export function createJawa42Bobber(textures, livery) {
   dial.position.set(0.08, 0.185, -0.071);
   steerGroup.add(dial);
 
+  // Brushed handlebar risers & center clamp with chrome bolts for rich FPV cockpit detail!
+  for (const s of [-1, 1]) {
+    const riser = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.021, 0.09, 12), chromeMat);
+    riser.position.set(s * 0.065, 0.095, 0.015);
+    steerGroup.add(riser);
+  }
+  const clamp = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.028, 0.056), frameMat);
+  clamp.position.set(0, 0.142, 0.018);
+  steerGroup.add(clamp);
+
   // FIRST-PERSON HANDS GRABBING STEERING!
   const fpvHands = buildFPVHands(false);
   steerGroup.add(fpvHands.group);
@@ -715,11 +783,14 @@ export function createJawa42Bobber(textures, livery) {
   rearTireAnchor.position.set(0, 0.08, 1.05);
   leanGroup.add(rearTireAnchor);
 
+  // Realistic rider-eye anchor framing tank, speedometer, switchgear & leather gloves cleanly
   const fpvAnchor = new THREE.Object3D();
-  fpvAnchor.position.set(0, 1.21, 0.25);
+  fpvAnchor.position.set(0, 1.15, 0.16);
   leanGroup.add(fpvAnchor);
 
   let headlightOn = true;
+  let smoothBrakeFinger = 0;
+  let smoothThrottleRoll = 0;
 
   return {
     type: 'jawa',
@@ -761,12 +832,24 @@ export function createJawa42Bobber(textures, livery) {
       leanGroup.position.y = (state.suspOffset || 0) + (state.jumpHeight || 0) + vibe;
       forkHolder.position.y = -(state.suspOffset || 0) * 0.45;
 
-      // Animate brake/clutch levers + FPV fingers squeezing when braking!
+      // Smooth brake/clutch lever squeeze + realistic RIGHT WRIST throttle twist + arm bump absorption!
+      smoothBrakeFinger = THREE.MathUtils.lerp(smoothBrakeFinger, state.braking ? 0.42 : 0, Math.min(1, dt * 14));
+      smoothThrottleRoll = THREE.MathUtils.lerp(smoothThrottleRoll, state.throttle * 0.28, Math.min(1, dt * 10));
       for (let i = 0; i < levers.length; i++) {
-        levers[i].position.z = state.braking ? -0.025 : -0.045;
+        levers[i].position.z = THREE.MathUtils.lerp(levers[i].position.z, state.braking ? -0.022 : -0.045, Math.min(1, dt * 16));
       }
-      for (const fg of fpvHands.fingerGroups) {
-        fg.rotation.x = state.braking ? 0.35 : 0;
+      for (let i = 0; i < fpvHands.fingerGroups.length; i++) {
+        fpvHands.fingerGroups[i].rotation.x = smoothBrakeFinger;
+      }
+      if (fpvHands.handGroups?.[1]) {
+        // Right hand rolls backward smoothly as you twist the throttle!
+        fpvHands.handGroups[1].rotation.x = smoothThrottleRoll;
+      }
+      if (fpvHands.forearmGroups?.length) {
+        const breath = Math.sin(time * 2.2) * 0.004;
+        const bumpAbsorb = (state.suspOffset || 0) * -0.18;
+        fpvHands.forearmGroups[0].position.y = breath + bumpAbsorb;
+        fpvHands.forearmGroups[1].position.y = breath + bumpAbsorb + smoothThrottleRoll * 0.012;
       }
 
       torsoPivot.rotation.z = state.lean * 0.32;

@@ -27,7 +27,27 @@ export class MountainRoad {
   }
 
   _buildZonesAndConditions() {
-    const locId = this.chapter.locationId || 'darjeeling';
+    const locId = this.chapter.locationId || 'shimla';
+    if (locId === 'shimla') {
+      this.townZones = [
+        { id: 'RIDGE', name: 'Shimla Mall Road', startS: 340, endS: 1320, chaiStopS: 1350 },
+        { id: 'KUFRI', name: 'Kufri Market', startS: 4050, endS: 4920, chaiStopS: 4950 },
+      ];
+      this.conditionZones = [
+        { startS: 0, endS: 340, cond: 'good', label: 'Shimla Approach' },
+        { startS: 340, endS: 1320, cond: 'town', label: 'Shimla Mall Road' },
+        { startS: 1320, endS: 2200, cond: 'good', label: 'Pine Ridge Highway' },
+        { startS: 2200, endS: 3000, cond: 'rough', label: 'Jakhoo Rough Bends' },
+        { startS: 3000, endS: 3650, cond: 'broken', label: 'Broken Hill Section' },
+        { startS: 3650, endS: 4050, cond: 'good', label: 'Smooth Descent' },
+        { startS: 4050, endS: 4920, cond: 'town', label: 'Kufri Market' },
+        { startS: 4920, endS: 6200, cond: 'good', label: 'Kufri Fast Highway' },
+        { startS: 6200, endS: 7100, cond: 'rough', label: 'Patchy Ridge Climb' },
+        { startS: 7100, endS: 99999, cond: 'good', label: 'Shimla Summit View' },
+      ];
+      return;
+    }
+
     if (locId === 'ladakh') {
       this.townZones = [];
       this.conditionZones = [

@@ -54,6 +54,31 @@ export const BIKE_CATALOG = [
 
 export const LOCATION_CATALOG = [
   {
+    id: 'shimla',
+    name: 'Shimla',
+    region: 'Himachal Pradesh',
+    subtitle: 'Mall Road Night · Jakhoo Pines · The Ridge',
+    altMin: 1980,
+    altMax: 2455,
+    roadLabel: 'SHIMLA MALL RIDGE',
+    snow: 0.12,
+    seed: 1864,
+    hasTowns: true,
+    terrainPalette: {
+      base: '#9ab09e',
+      edge: '#47463d',
+      mid: '#2a4734',
+      high: '#182b24',
+      far: '#22313b',
+      treeColors: ['#13291e', '#193524', '#1f3e2a', '#162f28', '#23422f'],
+      bushColor: '#254230',
+      peakRock: '#263247',
+      peakSnow: '#c2d0de',
+      ridgeBot: '#18242e',
+      ridgeTop: '#314454',
+    },
+  },
+  {
     id: 'darjeeling',
     name: 'Darjeeling',
     region: 'West Bengal',
@@ -136,35 +161,36 @@ export const TIME_OPTIONS = [
   { id: 'night', label: 'NIGHT' },
 ];
 
-export function getWeatherMood(locationId = 'darjeeling', timeId = 'day') {
+export function getWeatherMood(locationId = 'shimla', timeId = 'night') {
   const isManali = locationId === 'manali';
   const isLadakh = locationId === 'ladakh';
+  const isShimla = locationId === 'shimla';
 
   if (timeId === 'night') {
     return {
       id: 'night',
-      label: isManali ? 'Snow Night · -4°C' : isLadakh ? 'Starry Pass · -6°C' : 'Hill Night · 7°C',
-      zenithColor: '#050b18',
-      horizonColor: isManali ? '#1a2d4a' : '#142038',
-      sunColor: '#a6c4f0',
-      sunGlow: '#5278b0',
+      label: isManali ? 'Snow Night · -4°C' : isLadakh ? 'Starry Pass · -6°C' : isShimla ? 'Shimla Night · 6°C' : 'Hill Night · 7°C',
+      zenithColor: isShimla ? '#040a16' : '#050b18',
+      horizonColor: isManali ? '#1a2d4a' : isShimla ? '#1d2842' : '#142038',
+      sunColor: isShimla ? '#b8ccf0' : '#a6c4f0',
+      sunGlow: isShimla ? '#5c7fb8' : '#5278b0',
       sunDir: [-0.45, 0.52, -0.72],
-      sunIntensity: isManali ? 0.78 : 0.56, // Crisp moonlit snow bounce in Manali!
-      ambientColor: isManali ? '#2a3d5a' : '#1c2a42',
-      ambientIntensity: isManali ? 0.62 : 0.44,
-      hemiSky: isManali ? '#526f99' : '#2f4569',
-      hemiGround: isManali ? '#2a3848' : '#111820',
-      hemiIntensity: isManali ? 0.78 : 0.48,
-      fogColor: isManali ? '#1b2b42' : '#0f192b',
-      fogDensity: isManali ? 0.0046 : 0.0038,
+      sunIntensity: isManali ? 0.78 : isShimla ? 0.72 : 0.56,
+      ambientColor: isManali ? '#2a3d5a' : isShimla ? '#26344d' : '#1c2a42',
+      ambientIntensity: isManali ? 0.62 : isShimla ? 0.58 : 0.44,
+      hemiSky: isManali ? '#526f99' : isShimla ? '#4a648a' : '#2f4569',
+      hemiGround: isManali ? '#2a3848' : isShimla ? '#1e2420' : '#111820',
+      hemiIntensity: isManali ? 0.78 : isShimla ? 0.72 : 0.48,
+      fogColor: isManali ? '#1b2b42' : isShimla ? '#162033' : '#0f192b',
+      fogDensity: isManali ? 0.0046 : isShimla ? 0.0036 : 0.0038,
       cloudColor: '#364d70',
       rain: 0,
-      snow: isManali ? 1.0 : 0,
+      snow: isManali ? 1.0 : isShimla ? 0.14 : 0,
       night: 1,
-      exposure: isManali ? 1.12 : 1.02,
+      exposure: isManali ? 1.12 : isShimla ? 1.14 : 1.02,
       snowTint: '#8da9cc',
       headlightOn: true,
-      envIntensity: isManali ? 0.42 : 0.28,
+      envIntensity: isManali ? 0.42 : isShimla ? 0.4 : 0.28,
       musicMode: 'night',
     };
   }

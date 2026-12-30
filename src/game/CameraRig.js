@@ -144,15 +144,30 @@ export class CameraRig {
     const smp = physState.sample;
 
     if (this.mode === 'fpv') {
+      // Realistic rider-eye cockpit view: frames gauges, switchgear & leather gloves cleanly
+      // while gazing forward up the Himalayan road & curving into corners!
       const eye = new THREE.Vector3();
       bike.fpvAnchor.getWorldPosition(eye);
-      eye.x += sx * 0.4;
-      eye.y += sy * 0.4;
-      const look = eye.clone().addScaledVector(smp.tangent, 15.0);
-      look.y -= 2.55;
+      eye.x += sx * 0.35;
+      eye.y += sy * 0.35;
+
+      const isJawa = bike.type !== 'mtb';
+      const spdNorm = THREE.MathUtils.clamp(physState.speed / (isJawa ? 46 : 28), 0, 1.15);
+      const lookDown = THREE.MathUtils.lerp(1.45, 0.85, spdNorm);
+      const look = eye
+        .clone()
+        .addScaledVector(smp.tangent, 16.0)
+        .addScaledVector(smp.right, -physState.lean * 4.5);
+      look.y -= lookDown;
+
       this.camera.position.copy(eye);
       this.camera.lookAt(look);
-      const targetFov = 78 + (physState.speed / 32) * 11 + (physState.boosting ? 5 : 0);
+      // Natural rider head lean roll into mountain hairpins!
+      const targetHeadRoll = THREE.MathUtils.clamp(-physState.lean * 0.24, -0.14, 0.14);
+      this._fpvRoll = THREE.MathUtils.lerp(this._fpvRoll || 0, targetHeadRoll, Math.min(1, dt * 7.5));
+      this.camera.rotateZ(this._fpvRoll);
+
+      const targetFov = 72 + spdNorm * 14 + (physState.boosting ? 4.5 : 0);
       this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, Math.min(1, dt * 5));
       this.camera.updateProjectionMatrix();
       return;

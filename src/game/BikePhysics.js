@@ -47,6 +47,28 @@ export class BikePhysics {
     this.jumpHeight = 0;
     this.jumpVel = 0;
     this.slipTimer = 0;
+    this.wobbleTimer = 0;
+    this.wobblePhase = 0;
+    this.wobbleAmp = 0;
+  }
+
+  // Realistic impulse response when colliding with rocks, logs, barricades, or goats!
+  applyImpact({ speedScale = 0.7, deflectLatVel = 0, shake = 0.7, suspKick = -3.0, jumpVel = 0, pitchKick = -0.14, wobbleSec = 0.55, wobbleAmp = 0.16, slipSec = 0 } = {}) {
+    this.speed = Math.max(0, this.speed * speedScale);
+    if (deflectLatVel !== 0) {
+      this.latVel = THREE.MathUtils.clamp(this.latVel * 0.2 + deflectLatVel, -12, 12);
+    }
+    this.bumpShake = Math.max(this.bumpShake, shake);
+    this.suspVel += suspKick;
+    if (jumpVel > 0 && this.jumpHeight < 0.15) {
+      this.jumpVel = Math.max(this.jumpVel, jumpVel);
+    }
+    this.pitch = THREE.MathUtils.clamp(this.pitch + pitchKick, -0.26, 0.26);
+    if (wobbleSec > this.wobbleTimer) {
+      this.wobbleTimer = wobbleSec;
+      this.wobbleAmp = wobbleAmp;
+    }
+    if (slipSec > this.slipTimer) this.slipTimer = slipSec;
   }
 
   shiftGear(delta) {
@@ -205,6 +227,16 @@ export class BikePhysics {
     this.bumpShake = Math.max(0, this.bumpShake - dt * 2.8);
     this.hitCooldown = Math.max(0, this.hitCooldown - dt);
     this.slipTimer = Math.max(0, this.slipTimer - dt);
+
+    // Dying-out handlebar tank-slapper wobble after solid obstacle impacts!
+    if (this.wobbleTimer > 0) {
+      this.wobbleTimer = Math.max(0, this.wobbleTimer - dt);
+      this.wobblePhase += dt * 26;
+      const decay = Math.min(1, this.wobbleTimer * 1.8);
+      const wob = Math.sin(this.wobblePhase) * this.wobbleAmp * decay;
+      this.steer = THREE.MathUtils.clamp(this.steer + wob * 1.6, -1, 1);
+      this.lean = THREE.MathUtils.clamp(this.lean + wob * 0.55, -0.62, 0.62);
+    }
 
     const speedKmh = this.speed * 3.6;
     if (isJawa) {

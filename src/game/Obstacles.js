@@ -240,7 +240,23 @@ export class RoadObstacles {
       mesh.position.copy(pos);
       mesh.rotation.y = Math.atan2(-smp.tangent.x, -smp.tangent.z);
       this.group.add(mesh);
-      this.items.push({ type, mesh, s, lat, radius, hitCd: 0 });
+      this.items.push({
+        type,
+        mesh,
+        s,
+        lat,
+        radius,
+        hitCd: 0,
+        // Dynamic physics state for knockable barricades!
+        knocked: false,
+        velS: 0,
+        velLat: 0,
+        velY: 0,
+        rotVelX: 0,
+        rotVelZ: 0,
+        baseY: pos.y,
+        offY: 0,
+      });
     }
 
     // 2. Cute wandering Himalayan mountain goats (honk H to safely shoo them clear!)
@@ -325,45 +341,143 @@ export class RoadObstacles {
         gt.mesh.position.copy(pos);
       }
       gt.hitCd = Math.max(0, gt.hitCd - dt);
-      if (!gt.scooted && gt.hitCd <= 0 && Math.abs(gt.s - physics.s) < 1.8 && Math.abs(gt.lat - physics.lat) < 1.15) {
+      if (!gt.scooted && gt.hitCd <= 0 && Math.abs(gt.s - physics.s) < 1.65 && Math.abs(gt.lat - physics.lat) < 1.05) {
         gt.hitCd = 1.5;
         gt.scooted = true;
         gt.targetLat = Math.sign(gt.lat || 1) * (this.road.halfWidth + 1.8);
-        physics.speed *= 0.62;
-        physics.bumpShake = 0.8;
+        const dir = Math.sign(physics.lat - gt.lat || 1);
+        if (physics.applyImpact) {
+          physics.applyImpact({
+            speedScale: 0.72,
+            deflectLatVel: dir * 3.8,
+            shake: 0.65,
+            suspKick: -2.8,
+            pitchKick: -0.1,
+            wobbleSec: 0.45,
+            wobbleAmp: 0.12,
+          });
+        } else {
+          physics.speed *= 0.68;
+          physics.bumpShake = 0.7;
+        }
         events.hitObstacle = 'goat';
       }
     }
 
-    // Check road obstacles
+    // Advance dynamic flying/tumbling knocked barricades & check realistic elliptical collisions
     for (const item of this.items) {
+      if (item.knocked) {
+        item.s += item.velS * dt;
+        item.lat += item.velLat * dt;
+        item.velY -= 19.0 * dt;
+        item.offY += item.velY * dt;
+        if (item.offY < 0) {
+          item.offY = 0;
+          item.velY = -item.velY * 0.25;
+          item.velS *= 0.72;
+          item.velLat *= 0.72;
+        }
+        item.velS *= Math.max(0, 1 - dt * 1.4);
+        item.velLat *= Math.max(0, 1 - dt * 1.4);
+        item.mesh.rotation.x += item.rotVelX * dt;
+        item.mesh.rotation.z += item.rotVelZ * dt;
+        item.rotVelX *= Math.max(0, 1 - dt * 2.2);
+        item.rotVelZ *= Math.max(0, 1 - dt * 2.2);
+        const ksmp = this.road.sampleAtDistance(Math.min(this.road.arcLength - 10, item.s));
+        const kp = ksmp.pos.clone().addScaledVector(ksmp.right, item.lat);
+        kp.y += Math.sin(ksmp.bank) * item.lat + item.offY;
+        item.mesh.position.copy(kp);
+        continue;
+      }
+
       if (item.hitCd > 0) item.hitCd -= dt;
       const ds = Math.abs(item.s - physics.s);
-      if (ds > 2.8) continue;
+      if (ds > 2.6) continue;
 
       if (item.type === 'breaker') {
-        if (item.hitCd <= 0 && ds < 1.1 && physics.speed > 7) {
+        if (item.hitCd <= 0 && ds < 1.05 && physics.speed > 7) {
           item.hitCd = 1.2;
-          physics.triggerJump(Math.min(5.2, physics.speed * 0.22));
+          physics.triggerJump(Math.min(5.0, physics.speed * 0.19));
           events.jump = true;
         }
         continue;
       }
 
-      const dl = Math.abs(item.lat - physics.lat);
-      if (dl < item.radius && item.hitCd <= 0) {
-        item.hitCd = 1.0;
+      // True radial/elliptical collision check (eliminates phantom wide corner hits!)
+      const dLat = physics.lat - item.lat;
+      const normDist = Math.hypot(ds / 1.55, dLat / item.radius);
+      if (normDist < 1.0 && item.hitCd <= 0) {
+        item.hitCd = 1.05;
+        const sideDir = dLat === 0 ? 1 : Math.sign(dLat);
+        const glancing = normDist > 0.62;
+        const spd = physics.speed;
+
         if (item.type === 'puddle') {
-          physics.speed *= 0.9;
-          physics.slipTimer = 0.9;
-          physics.bumpShake = Math.max(physics.bumpShake, 0.35);
+          physics.applyImpact?.({
+            speedScale: 0.88,
+            deflectLatVel: Math.sin(time * 9) * 1.4,
+            shake: 0.3,
+            suspKick: -1.1,
+            pitchKick: -0.02,
+            slipSec: 1.1,
+          });
           events.splash = true;
-        } else if (physics.jumpHeight < 0.45) {
-          physics.speed *= 0.52;
-          physics.latVel = Math.sign(physics.lat - item.lat || 1) * 5.6;
-          physics.bumpShake = 1.0;
-          physics.suspVel -= 4.2;
-          events.hitObstacle = item.type;
+        } else if (item.type === 'barricade' && physics.jumpHeight < 0.7) {
+          // Physically knock & tumble the wooden barricade down the road!
+          item.knocked = true;
+          item.velS = Math.max(8, spd * 1.15);
+          item.velLat = -sideDir * (2.6 + Math.random() * 2.5);
+          item.velY = 3.2 + Math.min(3.0, spd * 0.1);
+          item.rotVelX = 7.5;
+          item.rotVelZ = sideDir * 6.0;
+          physics.applyImpact?.({
+            speedScale: glancing ? 0.84 : 0.72,
+            deflectLatVel: sideDir * 2.4,
+            shake: 0.78,
+            suspKick: -3.2,
+            pitchKick: -0.11,
+            wobbleSec: 0.45,
+            wobbleAmp: 0.14,
+          });
+          events.hitObstacle = 'barricade';
+        } else if (item.type === 'log' && physics.jumpHeight < 0.45) {
+          if (spd > 14) {
+            // Fast impact vaults the front wheel cleanly over the pine log!
+            physics.triggerJump(Math.min(4.6, spd * 0.18));
+            physics.applyImpact?.({
+              speedScale: 0.78,
+              shake: 0.72,
+              suspKick: -4.2,
+              pitchKick: 0.08,
+              wobbleSec: 0.48,
+              wobbleAmp: 0.13,
+            });
+            events.jump = true;
+          } else {
+            physics.applyImpact?.({
+              speedScale: 0.58,
+              deflectLatVel: sideDir * 4.2,
+              shake: 0.85,
+              suspKick: -4.0,
+              pitchKick: -0.16,
+              wobbleSec: 0.58,
+              wobbleAmp: 0.16,
+            });
+          }
+          events.hitObstacle = 'log';
+        } else if (item.type === 'boulder' && physics.jumpHeight < 0.55) {
+          // Solid heavy rock: glancing scrape vs heavy head-on deflection + hop + wobble!
+          physics.applyImpact?.({
+            speedScale: glancing ? 0.78 : 0.38,
+            deflectLatVel: sideDir * (glancing ? 4.8 : 7.8),
+            shake: glancing ? 0.75 : 1.0,
+            suspKick: glancing ? -3.4 : -5.8,
+            jumpVel: glancing ? 0 : 2.6,
+            pitchKick: glancing ? -0.1 : -0.22,
+            wobbleSec: glancing ? 0.48 : 0.85,
+            wobbleAmp: glancing ? 0.13 : 0.22,
+          });
+          events.hitObstacle = 'boulder';
         }
       }
     }

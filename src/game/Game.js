@@ -34,6 +34,8 @@ import { CameraRig } from './CameraRig.js';
 import { HUD } from './HUD.js';
 import { CrazyGamesService } from './CrazyGamesSDK.js';
 
+const SETTINGS_KEY = 'the_last_ride_settings_v1';
+
 export class DarjeelingGame {
   constructor(canvas, hudRoot) {
     this.canvas = canvas;
@@ -42,6 +44,7 @@ export class DarjeelingGame {
     this.platformMuted = false;
     this.adMuted = false;
     this.adPaused = false;
+    this.settings = this._loadSettings();
     this.music = new MusicManager();
     this.foley = new FoleyAudio();
     this.music.onTrackChange = (tr) => {
@@ -53,8 +56,8 @@ export class DarjeelingGame {
       }
     };
 
-    this.activeLocation = 'darjeeling';
-    this.activeTime = 'day';
+    this.activeLocation = 'shimla';
+    this.activeTime = 'night';
     this.activeBikeType = 'jawa';
     this.selectedLivery = LIVERIES[0];
     this.totalDistanceM = 0;
@@ -78,11 +81,16 @@ export class DarjeelingGame {
       onBackToTitle: () => this.returnToTitle(),
       onHorn: () => this.triggerHorn(),
       onToggleHeadlight: () => this.toggleHeadlight(),
+      onToggleFullscreen: () => this.toggleFullscreen(),
       onNextTrack: () => this.nextMusicTrack(),
       onMixerChange: (channel, val) => this.setMixerChannel(channel, val),
       onGraphicsQuality: (q) => this.setGraphicsQuality(q),
       onShadowQuality: (q) => this.setShadowQuality(q),
-      onCameraSens: (s) => this.cameraRig.setSensitivity(s),
+      onCameraSens: (s) => {
+        this.settings.camSens = s;
+        this._saveSettings();
+        this.cameraRig.setSensitivity(s);
+      },
       onPickCustomMusic: (file) => this.loadCustomHomeSong(file),
       onTouchInput: (key, pressed) => { this.touchInput[key] = pressed; },
     });
@@ -124,6 +132,10 @@ export class DarjeelingGame {
     this.touchInput = { forward: false, brake: false, left: false, right: false, boost: false };
 
     this._bindEvents();
+    this.hud.applySavedSettings(this.settings);
+    this.setGraphicsQuality(this.settings.gfx || 'high');
+    this.setShadowQuality(this.settings.shadow || 'high');
+    this.cameraRig.setSensitivity(this.settings.camSens || 1.0);
     this._buildWorld(this.activeLocation, this.activeTime, this.activeBikeType, 112);
     this.hud.showTitle({
       locationId: this.activeLocation,
@@ -575,11 +587,36 @@ export class DarjeelingGame {
     this.hud.showToast(`♪ Playing Home Song: ${cleanName}`);
   }
 
+  _loadSettings() {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch { /* ignore */ }
+    return { master: 0.88, music: 0.65, engine: 1.0, env: 0, dialogue: 0, gfx: 'high', shadow: 'high', camSens: 1.0 };
+  }
+
+  _saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.settings)); } catch { /* ignore */ }
+  }
+
+  toggleFullscreen() {
+    try {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    } catch { /* ignore */ }
+  }
+
   setMixerChannel(channel, val) {
     this._ensureAudioAttached();
+    this.settings[channel] = val;
+    this._saveSettings();
     if (channel === 'master') this.audio.setBusVolume('master', val);
     if (channel === 'music') this.music.setVolume(val);
     if (channel === 'engine') this.audio.setBusVolume('engine', val);
+    if (channel === 'env') this.audio.setBusVolume('env', val);
     if (channel === 'sfx') {
       this.audio.setBusVolume('sfx', val);
       this.foley.setVolume(val);
@@ -587,6 +624,8 @@ export class DarjeelingGame {
   }
 
   setGraphicsQuality(q) {
+    this.settings.gfx = q;
+    this._saveSettings();
     if (q === 'low') {
       this.renderer.setPixelRatio(1);
       this.bloomPass.enabled = false;
@@ -603,6 +642,8 @@ export class DarjeelingGame {
   }
 
   setShadowQuality(q) {
+    this.settings.shadow = q;
+    this._saveSettings();
     if (q === 'off') {
       this.renderer.shadowMap.enabled = false;
     } else {
