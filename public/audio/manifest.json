@@ -1,0 +1,590 @@
+{
+  "generatedWith": "macOS say + afconvert (AAC .m4a)",
+  "voices": {
+    "arjun": {
+      "voice": "Aman",
+      "rate": 166,
+      "label": "Young Indian Male (en_IN)"
+    },
+    "samir": {
+      "voice": "Rishi",
+      "rate": 184,
+      "label": "Friendly Indian Male (en_IN)"
+    },
+    "maya": {
+      "voice": "Tara",
+      "rate": 166,
+      "label": "Calm Indian Female (en_IN)"
+    },
+    "rohan": {
+      "voice": "Daniel",
+      "rate": 146,
+      "label": "Warm Mature Male (en_GB)"
+    },
+    "inspector": {
+      "voice": "Ralph",
+      "rate": 152,
+      "label": "Authoritative Mature Male"
+    },
+    "tenzing": {
+      "voice": "Grandpa (English (UK))",
+      "rate": 134,
+      "label": "Elderly Calm Male (en_GB)"
+    },
+    "teaSeller": {
+      "voice": "Rishi",
+      "rate": 158,
+      "label": "Warm Local Vendor (en_IN)"
+    },
+    "shopkeeper": {
+      "voice": "Grandpa (English (UK))",
+      "rate": 144,
+      "label": "Elderly Shopkeeper"
+    },
+    "worker": {
+      "voice": "Fred",
+      "rate": 152,
+      "label": "Tea Estate Elder"
+    },
+    "mechanic": {
+      "voice": "Albert",
+      "rate": 146,
+      "label": "Retired Mechanic"
+    },
+    "narrator": {
+      "voice": "Moira",
+      "rate": 154,
+      "label": "Poetic Narrator (en_IE)"
+    }
+  },
+  "lines": {
+    "M01_opening_0": {
+      "url": "/audio/voices/M01_opening_0.m4a",
+      "speaker": "narrator",
+      "voice": "Moira",
+      "text": "Rain taps against the Kolkata window. A phone vibrates in the dark: SAMIR CALLING…"
+    },
+    "M01_opening_1": {
+      "url": "/audio/voices/M01_opening_1.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "Bhai… you're not going to believe what I found."
+    },
+    "M01_opening_2": {
+      "url": "/audio/voices/M01_opening_2.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "It's midnight, Samir. What's wrong?"
+    },
+    "M01_opening_3": {
+      "url": "/audio/voices/M01_opening_3.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "I found something in Uncle's old garage."
+    },
+    "M01_opening_4": {
+      "url": "/audio/voices/M01_opening_4.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "What are you talking about?"
+    },
+    "M01_opening_5": {
+      "url": "/audio/voices/M01_opening_5.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "Just come back to Darjeeling. There's something you need to see."
+    },
+    "M01_opening_6": {
+      "url": "/audio/voices/M01_opening_6.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "I'm coming."
+    },
+    "M01_mid_0": {
+      "url": "/audio/voices/M01_mid_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Five years since Dad vanished… time to ride back up those mountain roads."
+    },
+    "M01_complete_0": {
+      "url": "/audio/voices/M01_complete_0.m4a",
+      "speaker": "narrator",
+      "voice": "Moira",
+      "text": "THE LAST RIDE — Chapter 01: The Road Back Home."
+    },
+    "M02_opening_0": {
+      "url": "/audio/voices/M02_opening_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Five years… and nothing has changed. Even the pine smoke smells the same."
+    },
+    "M02_mid_0": {
+      "url": "/audio/voices/M02_mid_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Smooth throttle into the dawn hairpins. Dad always said never rush the mountain."
+    },
+    "M02_complete_0": {
+      "url": "/audio/voices/M02_complete_0.m4a",
+      "speaker": "teaSeller",
+      "voice": "Rishi",
+      "text": "Arey! Rohan da's son?"
+    },
+    "M02_complete_1": {
+      "url": "/audio/voices/M02_complete_1.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "You remember my father?"
+    },
+    "M02_complete_2": {
+      "url": "/audio/voices/M02_complete_2.m4a",
+      "speaker": "teaSeller",
+      "voice": "Rishi",
+      "text": "Who could forget him? He loved these roads."
+    },
+    "M03_opening_0": {
+      "url": "/audio/voices/M03_opening_0.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "Welcome home, brother."
+    },
+    "M03_opening_1": {
+      "url": "/audio/voices/M03_opening_1.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "You said you found something."
+    },
+    "M03_opening_2": {
+      "url": "/audio/voices/M03_opening_2.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "Look under the canvas…"
+    },
+    "M03_opening_3": {
+      "url": "/audio/voices/M03_opening_3.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "That's my father's helmet."
+    },
+    "M03_mid_0": {
+      "url": "/audio/voices/M03_mid_0.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "Inside the tin box—a note, an old key, and a photograph with the second face scraped off."
+    },
+    "M03_complete_0": {
+      "url": "/audio/voices/M03_complete_0.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "There's more. But I think we should look at this photograph first."
+    },
+    "M04_opening_0": {
+      "url": "/audio/voices/M04_opening_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "If anyone in Darjeeling recognizes that ridge in the photo, it’s Maya’s studio."
+    },
+    "M04_mid_0": {
+      "url": "/audio/voices/M04_mid_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Pastel roofs, fluttering prayer flags, steam from the toy train—every corner feels like yesterday."
+    },
+    "M04_complete_0": {
+      "url": "/audio/voices/M04_complete_0.m4a",
+      "speaker": "maya",
+      "voice": "Tara",
+      "text": "I've seen this place. It's somewhere near the old tea estate."
+    },
+    "M04_complete_1": {
+      "url": "/audio/voices/M04_complete_1.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Can you take me there?"
+    },
+    "M04_complete_2": {
+      "url": "/audio/voices/M04_complete_2.m4a",
+      "speaker": "maya",
+      "voice": "Tara",
+      "text": "Tomorrow morning. The roads are dangerous tonight."
+    },
+    "M05_opening_0": {
+      "url": "/audio/voices/M05_opening_0.m4a",
+      "speaker": "maya",
+      "voice": "Tara",
+      "text": "I think this person was with your father that day."
+    },
+    "M05_opening_1": {
+      "url": "/audio/voices/M05_opening_1.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Do you know who he is?"
+    },
+    "M05_opening_2": {
+      "url": "/audio/voices/M05_opening_2.m4a",
+      "speaker": "maya",
+      "voice": "Tara",
+      "text": "Not yet."
+    },
+    "M05_mid_0": {
+      "url": "/audio/voices/M05_mid_0.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "Ask the brass-ware uncle near Mall Road. That man remembers everyone since the eighties."
+    },
+    "M05_complete_0": {
+      "url": "/audio/voices/M05_complete_0.m4a",
+      "speaker": "shopkeeper",
+      "voice": "Grandpa (English (UK))",
+      "text": "That man used to work with your father. Here—this is where they used to meet."
+    },
+    "M06_opening_0": {
+      "url": "/audio/voices/M06_opening_0.m4a",
+      "speaker": "rohan",
+      "voice": "Daniel",
+      "text": "Never rush on mountain roads, son. The road always teaches you something."
+    },
+    "M06_opening_1": {
+      "url": "/audio/voices/M06_opening_1.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "I can still hear him talking right behind my shoulder through Batasia Loop."
+    },
+    "M06_mid_0": {
+      "url": "/audio/voices/M06_mid_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "That toy train whistle… same curve where Dad used to pull over with two cups of chai."
+    },
+    "M06_complete_0": {
+      "url": "/audio/voices/M06_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Wait—that mark on the retaining wall. It matches the symbol in the photograph!"
+    },
+    "M07_opening_0": {
+      "url": "/audio/voices/M07_opening_0.m4a",
+      "speaker": "worker",
+      "voice": "Fred",
+      "text": "Your father used to visit this place regularly."
+    },
+    "M07_opening_1": {
+      "url": "/audio/voices/M07_opening_1.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Why?"
+    },
+    "M07_opening_2": {
+      "url": "/audio/voices/M07_opening_2.m4a",
+      "speaker": "worker",
+      "voice": "Fred",
+      "text": "He was looking for something. Something he never found."
+    },
+    "M07_mid_0": {
+      "url": "/audio/voices/M07_mid_0.m4a",
+      "speaker": "maya",
+      "voice": "Tara",
+      "text": "Try the old cedar storage shed past the lower terraces—press B if you want the Trail MTB."
+    },
+    "M07_complete_0": {
+      "url": "/audio/voices/M07_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "A torn page from his diary… it mentions an old mountain shelter."
+    },
+    "M08_opening_0": {
+      "url": "/audio/voices/M08_opening_0.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "If pages are missing from the estate, Uncle hid the rest near his tools. Let’s check!"
+    },
+    "M08_mid_0": {
+      "url": "/audio/voices/M08_mid_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Why go to so much trouble to hide a cassette tape?"
+    },
+    "M08_complete_0": {
+      "url": "/audio/voices/M08_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "FOR ARJUN… Why did you hide this, Dad?"
+    },
+    "M09_opening_0": {
+      "url": "/audio/voices/M09_opening_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Fog just swallowed the entire bend. Headlight on—keep it slow and steady."
+    },
+    "M09_mid_0": {
+      "url": "/audio/voices/M09_mid_0.m4a",
+      "speaker": "narrator",
+      "voice": "Moira",
+      "text": "A distant engine hums behind the pine mist… then vanishes around the curve."
+    },
+    "M09_complete_0": {
+      "url": "/audio/voices/M09_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "\"Trust no one until you know the whole story.\" Wait—was that a headlight just now?!"
+    },
+    "M10_opening_0": {
+      "url": "/audio/voices/M10_opening_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "I want to know what happened to my father."
+    },
+    "M10_opening_1": {
+      "url": "/audio/voices/M10_opening_1.m4a",
+      "speaker": "inspector",
+      "voice": "Ralph",
+      "text": "That case was closed years ago."
+    },
+    "M10_opening_2": {
+      "url": "/audio/voices/M10_opening_2.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Then why are people still hiding things?"
+    },
+    "M10_mid_0": {
+      "url": "/audio/voices/M10_mid_0.m4a",
+      "speaker": "inspector",
+      "voice": "Ralph",
+      "text": "He was asking questions about the highway project. Someone else was with him the night he vanished."
+    },
+    "M10_complete_0": {
+      "url": "/audio/voices/M10_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "This case reference points right back to that same mountain road."
+    },
+    "M11_opening_0": {
+      "url": "/audio/voices/M11_opening_0.m4a",
+      "speaker": "rohan",
+      "voice": "Daniel",
+      "text": "Arjun, if you're hearing this, I hope you're doing well."
+    },
+    "M11_opening_1": {
+      "url": "/audio/voices/M11_opening_1.m4a",
+      "speaker": "rohan",
+      "voice": "Daniel",
+      "text": "I wanted to tell you something, but I never found the right time."
+    },
+    "M11_opening_2": {
+      "url": "/audio/voices/M11_opening_2.m4a",
+      "speaker": "rohan",
+      "voice": "Daniel",
+      "text": "Sometimes the truth is more difficult than the journey itself."
+    },
+    "M11_mid_0": {
+      "url": "/audio/voices/M11_mid_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "He mentioned a mechanic in the upper mountain village—above the old bridge."
+    },
+    "M11_complete_0": {
+      "url": "/audio/voices/M11_complete_0.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "Brother, I think we are getting close."
+    },
+    "M12_opening_0": {
+      "url": "/audio/voices/M12_opening_0.m4a",
+      "speaker": "mechanic",
+      "voice": "Albert",
+      "text": "Your father wasn't the person people thought he was."
+    },
+    "M12_opening_1": {
+      "url": "/audio/voices/M12_opening_1.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "What does that mean?"
+    },
+    "M12_opening_2": {
+      "url": "/audio/voices/M12_opening_2.m4a",
+      "speaker": "mechanic",
+      "voice": "Albert",
+      "text": "He was trying to protect someone."
+    },
+    "M12_mid_0": {
+      "url": "/audio/voices/M12_mid_0.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "Honk the horn (H) if those village goats wander right into your lane!"
+    },
+    "M12_complete_0": {
+      "url": "/audio/voices/M12_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "This logbook lists the exact shelter beyond the old bridge."
+    },
+    "M13_opening_0": {
+      "url": "/audio/voices/M13_opening_0.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "We can't cross here. We'll have to find another route."
+    },
+    "M13_opening_1": {
+      "url": "/audio/voices/M13_opening_1.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Stay low on the wet slate—I see the old shelter roof past the next bend!"
+    },
+    "M13_mid_0": {
+      "url": "/audio/voices/M13_mid_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Suspension working overtime across these washouts. Almost there!"
+    },
+    "M13_complete_0": {
+      "url": "/audio/voices/M13_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "There it is… Dad’s mountain shelter right ahead."
+    },
+    "M14_opening_0": {
+      "url": "/audio/voices/M14_opening_0.m4a",
+      "speaker": "rohan",
+      "voice": "Daniel",
+      "text": "My dear Arjun, I always wanted you to become someone who follows his own path."
+    },
+    "M14_opening_1": {
+      "url": "/audio/voices/M14_opening_1.m4a",
+      "speaker": "rohan",
+      "voice": "Daniel",
+      "text": "Never let fear decide where you go. No matter how far you travel, home will always be waiting."
+    },
+    "M14_opening_2": {
+      "url": "/audio/voices/M14_opening_2.m4a",
+      "speaker": "rohan",
+      "voice": "Daniel",
+      "text": "One day, you'll ride these mountains yourself."
+    },
+    "M14_mid_0": {
+      "url": "/audio/voices/M14_mid_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "I kept that promise, Dad. Now I just need to finish this ride."
+    },
+    "M14_complete_0": {
+      "url": "/audio/voices/M14_complete_0.m4a",
+      "speaker": "maya",
+      "voice": "Tara",
+      "text": "Arjun! I finally identified the man in the photograph. Meet me at the highway bend tonight!"
+    },
+    "M15_opening_0": {
+      "url": "/audio/voices/M15_opening_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Thunder rolling off the peaks. Nothing but this headlamp beam cutting the rain."
+    },
+    "M15_mid_0": {
+      "url": "/audio/voices/M15_mid_0.m4a",
+      "speaker": "maya",
+      "voice": "Tara",
+      "text": "Careful on the night hairpins—taxis come downhill fast with crates!"
+    },
+    "M15_complete_0": {
+      "url": "/audio/voices/M15_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Look at the floor… fresh tyre tracks. Someone was just here."
+    },
+    "M16_opening_0": {
+      "url": "/audio/voices/M16_opening_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "On the back of the photograph… \"Where the sun meets the mountains.\""
+    },
+    "M16_opening_1": {
+      "url": "/audio/voices/M16_opening_1.m4a",
+      "speaker": "maya",
+      "voice": "Tara",
+      "text": "Tiger Hill."
+    },
+    "M16_mid_0": {
+      "url": "/audio/voices/M16_mid_0.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "First light is less than an hour away. Gun it up the ridge, brother!"
+    },
+    "M16_complete_0": {
+      "url": "/audio/voices/M16_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Dawn is breaking behind Kanchenjunga. Almost there."
+    },
+    "M17_opening_0": {
+      "url": "/audio/voices/M17_opening_0.m4a",
+      "speaker": "tenzing",
+      "voice": "Grandpa (English (UK))",
+      "text": "You look just like your father."
+    },
+    "M17_opening_1": {
+      "url": "/audio/voices/M17_opening_1.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "Who are you?"
+    },
+    "M17_opening_2": {
+      "url": "/audio/voices/M17_opening_2.m4a",
+      "speaker": "tenzing",
+      "voice": "Grandpa (English (UK))",
+      "text": "My name is Tenzing. I knew your father."
+    },
+    "M17_mid_0": {
+      "url": "/audio/voices/M17_mid_0.m4a",
+      "speaker": "tenzing",
+      "voice": "Grandpa (English (UK))",
+      "text": "Your father didn't disappear because he wanted to leave you."
+    },
+    "M17_complete_0": {
+      "url": "/audio/voices/M17_complete_0.m4a",
+      "speaker": "tenzing",
+      "voice": "Grandpa (English (UK))",
+      "text": "He left because he wanted you to have a future."
+    },
+    "M18_opening_0": {
+      "url": "/audio/voices/M18_opening_0.m4a",
+      "speaker": "tenzing",
+      "voice": "Grandpa (English (UK))",
+      "text": "Rohan uncovered unsafe work on the mountain road project. The night he came to hand me the evidence, a landslide hit."
+    },
+    "M18_opening_1": {
+      "url": "/audio/voices/M18_opening_1.m4a",
+      "speaker": "tenzing",
+      "voice": "Grandpa (English (UK))",
+      "text": "He survived, injured—taken away by strangers who never knew his name, transferred to a rehab facility beyond Darjeeling."
+    },
+    "M18_opening_2": {
+      "url": "/audio/voices/M18_opening_2.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "So… my father might still be alive?"
+    },
+    "M18_opening_3": {
+      "url": "/audio/voices/M18_opening_3.m4a",
+      "speaker": "tenzing",
+      "voice": "Grandpa (English (UK))",
+      "text": "I don't know, son. But I know where the search should begin."
+    },
+    "M18_mid_0": {
+      "url": "/audio/voices/M18_mid_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "I'm coming, Dad."
+    },
+    "M18_mid_1": {
+      "url": "/audio/voices/M18_mid_1.m4a",
+      "speaker": "samir",
+      "voice": "Rishi",
+      "text": "So, what's next?"
+    },
+    "M18_complete_0": {
+      "url": "/audio/voices/M18_complete_0.m4a",
+      "speaker": "arjun",
+      "voice": "Aman",
+      "text": "The road doesn't end here."
+    }
+  }
+}

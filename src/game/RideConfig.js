@@ -1,0 +1,228 @@
+// Open-Road Himalayan Free-Ride Config:
+// Locations (Darjeeling, Manali Snow, Ladakh), Day/Golden/Night moods, and 4 Bikes!
+
+export const BIKE_CATALOG = [
+  {
+    id: 'jawa',
+    name: 'Jawa 42 Bobber',
+    short: 'Jawa 42',
+    spec: '334cc Cruiser · 165 km/h',
+    maxSpeed: 46.0,
+    accel: 16.8,
+    boostAccel: 24.0,
+    snowGrip: 0.78,
+    hasEngine: true,
+    pitchMul: 1.0,
+  },
+  {
+    id: 'himalayan',
+    name: 'Himalayan 450',
+    short: 'Himalayan 450',
+    spec: '452cc Adventure · 178 km/h',
+    maxSpeed: 49.5,
+    accel: 18.2,
+    boostAccel: 26.0,
+    snowGrip: 0.96, // Built for Manali snow & rough passes!
+    hasEngine: true,
+    pitchMul: 0.88,
+  },
+  {
+    id: 'interceptor',
+    name: 'Interceptor 650',
+    short: 'Interceptor 650',
+    spec: '648cc Twin · 205 km/h',
+    maxSpeed: 57.0,
+    accel: 21.5,
+    boostAccel: 30.0,
+    snowGrip: 0.72,
+    hasEngine: true,
+    pitchMul: 1.24, // Smooth higher-revving parallel twin note!
+  },
+  {
+    id: 'mtb',
+    name: 'Trail MTB 29',
+    short: 'Trail MTB',
+    spec: '29" Full-Susp · 100 km/h',
+    maxSpeed: 28.0,
+    accel: 9.8,
+    boostAccel: 14.5,
+    snowGrip: 0.86,
+    hasEngine: false,
+    pitchMul: 1.0,
+  },
+];
+
+export const LOCATION_CATALOG = [
+  {
+    id: 'darjeeling',
+    name: 'Darjeeling',
+    region: 'West Bengal',
+    subtitle: 'Tea Gardens · Ghoom Bazaar · Kanchenjunga',
+    altMin: 1380,
+    altMax: 2590,
+    roadLabel: 'DARJEELING RIDGE',
+    snow: 0,
+    seed: 1881,
+    hasTowns: true,
+    terrainPalette: {
+      base: '#bfd0ac',
+      edge: '#5f5440',
+      mid: '#3f6934',
+      high: '#223b26',
+      far: '#34483f',
+      treeColors: ['#193722', '#1f4328', '#274f2d', '#2c5832', '#1c3c29'],
+      bushColor: '#356129',
+      peakRock: '#2d3a52',
+      peakSnow: '#d4dde6',
+      ridgeBot: '#213634',
+      ridgeTop: '#3e5a49',
+    },
+  },
+  {
+    id: 'manali',
+    name: 'Manali',
+    region: 'Himachal Pradesh',
+    subtitle: 'Solang Snow Highway · Deodar Pines · Rohtang Pass',
+    altMin: 2050,
+    altMax: 3978,
+    roadLabel: 'ROHTANG SNOW PASS',
+    snow: 1.0, // Falling snow + snow-covered slopes + frosted pines + icy patches!
+    seed: 2050,
+    hasTowns: true,
+    terrainPalette: {
+      base: '#e4ecf2',
+      edge: '#525b66',
+      mid: '#cfdbe6',
+      high: '#e7f0f8',
+      far: '#9db1c4',
+      treeColors: ['#b9cad6', '#cad9e4', '#9fb3c2', '#dce7ef', '#8ea6b8'],
+      bushColor: '#d9e5ee',
+      peakRock: '#344358',
+      peakSnow: '#eaf2f8',
+      ridgeBot: '#46586e',
+      ridgeTop: '#b7cad9',
+    },
+  },
+  {
+    id: 'ladakh',
+    name: 'Ladakh',
+    region: 'Leh Highway',
+    subtitle: 'Khardung La 5,359 m · Ochre Canyons · Open Sky',
+    altMin: 3524,
+    altMax: 5359,
+    roadLabel: 'KHARDUNG LA PASS',
+    snow: 0,
+    seed: 5359,
+    hasTowns: false,
+    terrainPalette: {
+      base: '#d9bc94',
+      edge: '#6b533b',
+      mid: '#b58d60',
+      high: '#8a684a',
+      far: '#6b5d54',
+      treeColors: ['#6e6145', '#5a523b', '#7d6b4b', '#524b38', '#877250'],
+      bushColor: '#7c6a4a',
+      peakRock: '#634f44',
+      peakSnow: '#e5ddd2',
+      ridgeBot: '#4a3d34',
+      ridgeTop: '#9c7d5e',
+    },
+  },
+];
+
+export const TIME_OPTIONS = [
+  { id: 'day', label: 'DAY' },
+  { id: 'golden', label: 'GOLDEN' },
+  { id: 'night', label: 'NIGHT' },
+];
+
+export function getWeatherMood(locationId = 'darjeeling', timeId = 'day') {
+  const isManali = locationId === 'manali';
+  const isLadakh = locationId === 'ladakh';
+
+  if (timeId === 'night') {
+    return {
+      id: 'night',
+      label: isManali ? 'Snow Night · -4°C' : isLadakh ? 'Starry Pass · -6°C' : 'Hill Night · 7°C',
+      zenithColor: '#050b18',
+      horizonColor: isManali ? '#1a2d4a' : '#142038',
+      sunColor: '#a6c4f0',
+      sunGlow: '#5278b0',
+      sunDir: [-0.45, 0.52, -0.72],
+      sunIntensity: isManali ? 0.78 : 0.56, // Crisp moonlit snow bounce in Manali!
+      ambientColor: isManali ? '#2a3d5a' : '#1c2a42',
+      ambientIntensity: isManali ? 0.62 : 0.44,
+      hemiSky: isManali ? '#526f99' : '#2f4569',
+      hemiGround: isManali ? '#2a3848' : '#111820',
+      hemiIntensity: isManali ? 0.78 : 0.48,
+      fogColor: isManali ? '#1b2b42' : '#0f192b',
+      fogDensity: isManali ? 0.0046 : 0.0038,
+      cloudColor: '#364d70',
+      rain: 0,
+      snow: isManali ? 1.0 : 0,
+      night: 1,
+      exposure: isManali ? 1.12 : 1.02,
+      snowTint: '#8da9cc',
+      headlightOn: true,
+      envIntensity: isManali ? 0.42 : 0.28,
+      musicMode: 'night',
+    };
+  }
+
+  if (timeId === 'golden') {
+    return {
+      id: 'golden',
+      label: isManali ? 'Snow Sunset · 1°C' : isLadakh ? 'Sunset Pass · 6°C' : 'Golden Hour · 12°C',
+      zenithColor: isLadakh ? '#223b66' : '#2b4466',
+      horizonColor: isManali ? '#f0a67c' : '#f29e5e',
+      sunColor: '#ffcb8a',
+      sunGlow: '#ff8a48',
+      sunDir: [0.72, 0.16, -0.68],
+      sunIntensity: 2.75,
+      ambientColor: '#9c7864',
+      ambientIntensity: 0.78,
+      hemiSky: '#f2b88f',
+      hemiGround: isManali ? '#6e7f91' : '#3d3326',
+      hemiIntensity: 0.92,
+      fogColor: isManali ? '#d4a699' : '#d69d78',
+      fogDensity: 0.0034,
+      cloudColor: '#f7c8a6',
+      rain: 0,
+      snow: isManali ? 0.6 : 0,
+      night: 0,
+      exposure: 1.08,
+      snowTint: '#ffd8ba',
+      headlightOn: true,
+      envIntensity: 0.88,
+      musicMode: 'golden',
+    };
+  }
+
+  // Crisp DAYTIME preset
+  return {
+    id: 'day',
+    label: isManali ? 'Snow Day · -1°C' : isLadakh ? 'Clear Sky · 11°C' : 'Morning · 14°C',
+    zenithColor: isManali ? '#2f6ea8' : isLadakh ? '#1c569e' : '#2a6096',
+    horizonColor: isManali ? '#dceaf5' : isLadakh ? '#cfe0eb' : '#d5e0e6',
+    sunColor: '#fff5e2',
+    sunGlow: '#ffd89e',
+    sunDir: [0.54, 0.62, -0.58],
+    sunIntensity: isManali ? 2.85 : 2.65,
+    ambientColor: isManali ? '#b3cce0' : '#94b2cc',
+    ambientIntensity: isManali ? 0.94 : 0.84,
+    hemiSky: isManali ? '#e0eef8' : '#cfe0f0',
+    hemiGround: isManali ? '#9eb2c4' : '#3b4e38',
+    hemiIntensity: isManali ? 1.15 : 0.98,
+    fogColor: isManali ? '#d5e4ef' : isLadakh ? '#c9d7e0' : '#c6d4db',
+    fogDensity: isManali ? 0.0032 : isLadakh ? 0.0022 : 0.0032,
+    cloudColor: '#f2f7fb',
+    rain: 0,
+    snow: isManali ? 0.85 : 0,
+    night: 0,
+    exposure: isManali ? 1.04 : 1.06,
+    snowTint: '#eef5fa',
+    headlightOn: isManali,
+    envIntensity: isManali ? 0.92 : 0.78,
+    musicMode: 'dawn',
+  };
+}

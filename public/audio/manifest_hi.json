@@ -1,0 +1,905 @@
+{
+  "language": "hi-IN",
+  "generatedWith": "macOS Lekha (hi_IN) + afconvert (AAC .m4a) + per-character Web Audio formant profiles",
+  "note": "For separate human male/female Hindi actors, configure ELEVENLABS_API_KEY or Azure hi-IN neural TTS.",
+  "profiles": {
+    "arjun": {
+      "rate": 162,
+      "playbackRate": 0.9,
+      "filterFreq": 1900,
+      "gain": 1,
+      "label": "Young Indian Male (Hindi)"
+    },
+    "samir": {
+      "rate": 184,
+      "playbackRate": 0.96,
+      "filterFreq": 2500,
+      "gain": 1.02,
+      "label": "Energetic Young Male (Hindi)"
+    },
+    "maya": {
+      "rate": 168,
+      "playbackRate": 1.04,
+      "filterFreq": 3200,
+      "gain": 0.98,
+      "label": "Calm Young Female (Hindi)"
+    },
+    "rohan": {
+      "rate": 144,
+      "playbackRate": 0.8,
+      "filterFreq": 1450,
+      "gain": 1.05,
+      "label": "Warm Mature Male (Hindi)"
+    },
+    "inspector": {
+      "rate": 150,
+      "playbackRate": 0.78,
+      "filterFreq": 1350,
+      "gain": 1.05,
+      "label": "Authoritative Male (Hindi)"
+    },
+    "tenzing": {
+      "rate": 130,
+      "playbackRate": 0.75,
+      "filterFreq": 1250,
+      "gain": 1.05,
+      "label": "Elderly Thoughtful Male (Hindi)"
+    },
+    "teaSeller": {
+      "rate": 158,
+      "playbackRate": 0.88,
+      "filterFreq": 2000,
+      "gain": 1,
+      "label": "Roadside Tea Vendor (Hindi)"
+    },
+    "shopkeeper": {
+      "rate": 140,
+      "playbackRate": 0.79,
+      "filterFreq": 1400,
+      "gain": 1,
+      "label": "Elderly Shopkeeper (Hindi)"
+    },
+    "worker": {
+      "rate": 146,
+      "playbackRate": 0.82,
+      "filterFreq": 1500,
+      "gain": 1,
+      "label": "Estate Worker (Hindi)"
+    },
+    "mechanic": {
+      "rate": 152,
+      "playbackRate": 0.84,
+      "filterFreq": 1600,
+      "gain": 1,
+      "label": "Retired Mechanic (Hindi)"
+    },
+    "narrator": {
+      "rate": 152,
+      "playbackRate": 0.94,
+      "filterFreq": 2200,
+      "gain": 0.92,
+      "label": "Poetic Narrator (Hindi)"
+    }
+  },
+  "lines": {
+    "M01_opening_0": {
+      "url": "/audio/voices_hi/M01_opening_0.m4a?v=custom1",
+      "speaker": "narrator",
+      "hi": "रात की बारिश... कोलकाता के कमरे में फ़ोन बजता है। समीर कॉलिंग।",
+      "en": "Rain taps against the Kolkata window. A phone rings: Samir Calling.",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M01_opening_1": {
+      "url": "/audio/voices_hi/M01_opening_1.m4a?v=custom1",
+      "speaker": "samir",
+      "hi": "भाई... तू यकीन नहीं करेगा मैंने क्या ढूँढ़ निकाला है!",
+      "en": "Bhai... you're not going to believe what I found!",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M01_opening_2": {
+      "url": "/audio/voices_hi/M01_opening_2.m4a?v=custom1",
+      "speaker": "arjun",
+      "hi": "अरे रात के बारह बजे हैं समीर, क्या हो गया भाई?",
+      "en": "It's midnight, Samir. What's wrong?",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M01_opening_3": {
+      "url": "/audio/voices_hi/M01_opening_3.m4a?v=custom1",
+      "speaker": "samir",
+      "hi": "अंकल के पुराने गैराज में कुछ मिला है। तू बस दार्जिलिंग आ जा भाई।",
+      "en": "I found something in Uncle's old garage. Just come back to Darjeeling.",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M01_opening_4": {
+      "url": "/audio/voices_hi/M01_opening_4.m4a?v=custom1",
+      "speaker": "arjun",
+      "hi": "ठीक है समीर... मैं आ रहा हूँ।",
+      "en": "Alright Samir... I'm coming.",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M01_complete_0": {
+      "url": "/audio/voices_hi/M01_complete_0.m4a?v=custom1",
+      "speaker": "narrator",
+      "hi": "द लास्ट राइड — चैप्टर वन: घर वापसी का सफ़र।",
+      "en": "The Last Ride — Chapter 01: The Road Back Home.",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M02_opening_0": {
+      "url": "/audio/voices_hi/M02_opening_0.m4a?v=custom1",
+      "speaker": "arjun",
+      "hi": "पाँच साल हो गए... लेकिन पहाड़ों की खुशबू बिल्कुल वैसी ही है।",
+      "en": "Five years... and the mountain air still smells the same.",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M02_complete_0": {
+      "url": "/audio/voices_hi/M02_complete_0.m4a?v=custom1",
+      "speaker": "teaSeller",
+      "hi": "अरे! रोहन दा का बेटा अर्जुन ना? कितने साल बाद आया है!",
+      "en": "Arey! Rohan da's son Arjun? Back after so many years!",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M02_complete_1": {
+      "url": "/audio/voices_hi/M02_complete_1.m4a?v=custom1",
+      "speaker": "arjun",
+      "hi": "आपने मेरे पापा को याद रखा है?",
+      "en": "You remember my father?",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M02_complete_2": {
+      "url": "/audio/voices_hi/M02_complete_2.m4a?v=custom1",
+      "speaker": "teaSeller",
+      "hi": "उन्हें कौन भूल सकता है बेटा। पहले गरम चाय पी ले।",
+      "en": "Who could forget him, son? Have hot tea first.",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M03_opening_0": {
+      "url": "/audio/voices_hi/M03_opening_0.m4a?v=custom1",
+      "speaker": "samir",
+      "hi": "अबे अर्जुन! कितने साल बाद आया है भाई? मुझे तो लगा तू हमें भूल ही गया!",
+      "en": "Hey Arjun! After so many years, brother? I thought you forgot us!",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M03_opening_1": {
+      "url": "/audio/voices_hi/M03_opening_1.m4a?v=custom1",
+      "speaker": "arjun",
+      "hi": "ऐसा कुछ नहीं है भाई... बस ज़िंदगी थोड़ी उलझ गई थी।",
+      "en": "Nothing like that, brother... life just got tangled up.",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M03_opening_2": {
+      "url": "/audio/voices_hi/M03_opening_2.m4a?v=custom1",
+      "speaker": "samir",
+      "hi": "चल, पहले अंदर आ। तेरे लिए कुछ दिखाना है।",
+      "en": "Come inside first. I have something to show you.",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M03_complete_0": {
+      "url": "/audio/voices_hi/M03_complete_0.m4a?v=custom1",
+      "speaker": "arjun",
+      "hi": "ये... ये तो पापा का हेलमेट है! और इस डिब्बे में फोटो किसकी है?",
+      "en": "This is Dad's helmet! And whose photo is inside this box?",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M03_complete_1": {
+      "url": "/audio/voices_hi/M03_complete_1.m4a?v=custom1",
+      "speaker": "samir",
+      "hi": "ये दूसरा चेहरा फटा हुआ है भाई। चल, पहले माया को दिखाते हैं।",
+      "en": "The second face is torn, bro. Let us show Maya first.",
+      "profile": {
+        "playbackRate": 1.0,
+        "filterFreq": 20000,
+        "gain": 1.08,
+        "label": "Custom Voice Recording (Natural)"
+      },
+      "custom": true
+    },
+    "M04_opening_0": {
+      "url": "/audio/voices_hi/M04_opening_0.m4a",
+      "speaker": "arjun",
+      "hi": "दार्जिलिंग की ये पुरानी गलियाँ... हर मोड़ पर पापा की याद आती है।",
+      "en": "These old Darjeeling lanes... every bend reminds me of Dad.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M04_complete_0": {
+      "url": "/audio/voices_hi/M04_complete_0.m4a",
+      "speaker": "maya",
+      "hi": "ये जगह तो मैंने देखी है! पुराने टी एस्टेट के पास है।",
+      "en": "I've seen this place! It's near the old tea estate.",
+      "profile": {
+        "rate": 168,
+        "playbackRate": 1.04,
+        "filterFreq": 3200,
+        "gain": 0.98,
+        "label": "Calm Young Female (Hindi)"
+      }
+    },
+    "M04_complete_1": {
+      "url": "/audio/voices_hi/M04_complete_1.m4a",
+      "speaker": "arjun",
+      "hi": "क्या तुम हमें वहाँ ले चलोगी माया?",
+      "en": "Will you take us there, Maya?",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M04_complete_2": {
+      "url": "/audio/voices_hi/M04_complete_2.m4a",
+      "speaker": "maya",
+      "hi": "बिल्कुल। चलो कल सुबह चलते हैं, रात में रास्ता ठीक नहीं।",
+      "en": "Of course. Tomorrow morning—roads are risky tonight.",
+      "profile": {
+        "rate": 168,
+        "playbackRate": 1.04,
+        "filterFreq": 3200,
+        "gain": 0.98,
+        "label": "Calm Young Female (Hindi)"
+      }
+    },
+    "M05_opening_0": {
+      "url": "/audio/voices_hi/M05_opening_0.m4a",
+      "speaker": "samir",
+      "hi": "भाई, पहले चाय पीते हैं। उसके बाद दुनिया बचाना!",
+      "en": "Bro, let us drink tea first. Save the world later!",
+      "profile": {
+        "rate": 184,
+        "playbackRate": 0.96,
+        "filterFreq": 2500,
+        "gain": 1.02,
+        "label": "Energetic Young Male (Hindi)"
+      }
+    },
+    "M05_opening_1": {
+      "url": "/audio/voices_hi/M05_opening_1.m4a",
+      "speaker": "arjun",
+      "hi": "तू कभी नहीं सुधरेगा समीर!",
+      "en": "You will never change, Samir!",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M05_opening_2": {
+      "url": "/audio/voices_hi/M05_opening_2.m4a",
+      "speaker": "maya",
+      "hi": "तुम दोनों की दोस्ती देखकर लगता है जैसे कभी अलग हुए ही नहीं।",
+      "en": "Seeing your friendship, it feels like you were never apart.",
+      "profile": {
+        "rate": 168,
+        "playbackRate": 1.04,
+        "filterFreq": 3200,
+        "gain": 0.98,
+        "label": "Calm Young Female (Hindi)"
+      }
+    },
+    "M05_complete_0": {
+      "url": "/audio/voices_hi/M05_complete_0.m4a",
+      "speaker": "shopkeeper",
+      "hi": "ये आदमी तो रोहन के साथ काम करता था बेटा। ये लो पुराना पता।",
+      "en": "This man used to work with Rohan, son. Here is the old address.",
+      "profile": {
+        "rate": 140,
+        "playbackRate": 0.79,
+        "filterFreq": 1400,
+        "gain": 1,
+        "label": "Elderly Shopkeeper (Hindi)"
+      }
+    },
+    "M06_opening_0": {
+      "url": "/audio/voices_hi/M06_opening_0.m4a",
+      "speaker": "rohan",
+      "hi": "बेटा, पहाड़ों पर कभी जल्दी मत करना। यहाँ हर मोड़ पर कुछ नया सीखने को मिलता है।",
+      "en": "Son, never rush on mountain roads. Every turn teaches you something new.",
+      "profile": {
+        "rate": 144,
+        "playbackRate": 0.8,
+        "filterFreq": 1450,
+        "gain": 1.05,
+        "label": "Warm Mature Male (Hindi)"
+      }
+    },
+    "M06_opening_1": {
+      "url": "/audio/voices_hi/M06_opening_1.m4a",
+      "speaker": "arjun",
+      "hi": "बतासिया लूप... आज भी पापा की वो बात कानों में गूँजती है।",
+      "en": "Batasia Loop... Dad's words still echo right in my ears.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M06_complete_0": {
+      "url": "/audio/voices_hi/M06_complete_0.m4a",
+      "speaker": "arjun",
+      "hi": "समीर! दीवार पर ये निशान देख... बिल्कुल फोटो जैसा ही है!",
+      "en": "Samir! Look at that mark on the wall... it matches the photo!",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M07_opening_0": {
+      "url": "/audio/voices_hi/M07_opening_0.m4a",
+      "speaker": "worker",
+      "hi": "रोहन बाबू अक्सर यहाँ आते थे। वो कुछ बहुत ज़रूरी ढूँढ़ रहे थे।",
+      "en": "Rohan babu often came here. He was searching for something very important.",
+      "profile": {
+        "rate": 146,
+        "playbackRate": 0.82,
+        "filterFreq": 1500,
+        "gain": 1,
+        "label": "Estate Worker (Hindi)"
+      }
+    },
+    "M07_complete_0": {
+      "url": "/audio/voices_hi/M07_complete_0.m4a",
+      "speaker": "arjun",
+      "hi": "उनकी डायरी का एक फटा पन्ना मिला है... ऊपर वाले पुराने शेल्टर का ज़िक्र है।",
+      "en": "Found a torn diary page... it mentions the old shelter above.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M08_opening_0": {
+      "url": "/audio/voices_hi/M08_opening_0.m4a",
+      "speaker": "samir",
+      "hi": "अबे देख! अलमारी के पीछे ये छोटा सा लॉकर छुपा है!",
+      "en": "Whoa look! There is a small hidden locker behind the shelf!",
+      "profile": {
+        "rate": 184,
+        "playbackRate": 0.96,
+        "filterFreq": 2500,
+        "gain": 1.02,
+        "label": "Energetic Young Male (Hindi)"
+      }
+    },
+    "M08_complete_0": {
+      "url": "/audio/voices_hi/M08_complete_0.m4a",
+      "speaker": "arjun",
+      "hi": "ये कैसेट... इस पर लिखा है: अर्जुन के लिए। पापा, ये क्यों छुपाया था?",
+      "en": "This cassette says: For Arjun. Dad, why did you hide this?",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M09_opening_0": {
+      "url": "/audio/voices_hi/M09_opening_0.m4a",
+      "speaker": "arjun",
+      "hi": "इतनी घनी धुंध... हेडलाइट ऑन रखनी पड़ेगी और बहुत संभलकर चलना होगा।",
+      "en": "So much fog... need the headlight on and ride super careful.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M09_complete_0": {
+      "url": "/audio/voices_hi/M09_complete_0.m4a",
+      "speaker": "arjun",
+      "hi": "दूसरी फोटो मिल गई। पीछे लिखा है: पूरा सच जानने से पहले किसी पर भरोसा मत करना।",
+      "en": "Found the second photo. Back says: Trust no one until you know the whole story.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M10_opening_0": {
+      "url": "/audio/voices_hi/M10_opening_0.m4a",
+      "speaker": "arjun",
+      "hi": "इंस्पेक्टर साहब, मुझे सच जानना है। मेरे पापा के साथ उस रात क्या हुआ था?",
+      "en": "Inspector, I need the truth. What happened to my father that night?",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M10_opening_1": {
+      "url": "/audio/voices_hi/M10_opening_1.m4a",
+      "speaker": "inspector",
+      "hi": "वो केस सालों पहले बंद हो चुका है अर्जुन।",
+      "en": "That case was closed years ago, Arjun.",
+      "profile": {
+        "rate": 150,
+        "playbackRate": 0.78,
+        "filterFreq": 1350,
+        "gain": 1.05,
+        "label": "Authoritative Male (Hindi)"
+      }
+    },
+    "M10_complete_0": {
+      "url": "/audio/voices_hi/M10_complete_0.m4a",
+      "speaker": "inspector",
+      "hi": "रोहन उस रात किसी बहुत बड़ी गड़बड़ की जाँच कर रहा था... और वो अकेला नहीं था।",
+      "en": "Rohan was investigating something big that night... and he was not alone.",
+      "profile": {
+        "rate": 150,
+        "playbackRate": 0.78,
+        "filterFreq": 1350,
+        "gain": 1.05,
+        "label": "Authoritative Male (Hindi)"
+      }
+    },
+    "M11_opening_0": {
+      "url": "/audio/voices_hi/M11_opening_0.m4a",
+      "speaker": "rohan",
+      "hi": "अर्जुन, अगर तू ये सुन रहा है... तो शायद सच जानने का वक्त आ गया है।",
+      "en": "Arjun, if you're hearing this... maybe the time has come to know the truth.",
+      "profile": {
+        "rate": 144,
+        "playbackRate": 0.8,
+        "filterFreq": 1450,
+        "gain": 1.05,
+        "label": "Warm Mature Male (Hindi)"
+      }
+    },
+    "M11_opening_1": {
+      "url": "/audio/voices_hi/M11_opening_1.m4a",
+      "speaker": "rohan",
+      "hi": "कभी-कभी सच, सफ़र से ज़्यादा मुश्किल होता है बेटा।",
+      "en": "Sometimes the truth is harder than the journey, son.",
+      "profile": {
+        "rate": 144,
+        "playbackRate": 0.8,
+        "filterFreq": 1450,
+        "gain": 1.05,
+        "label": "Warm Mature Male (Hindi)"
+      }
+    },
+    "M11_complete_0": {
+      "url": "/audio/voices_hi/M11_complete_0.m4a",
+      "speaker": "samir",
+      "hi": "भाई, अब हम बहुत करीब हैं। ऊपर वाले गाँव चलते हैं!",
+      "en": "Brother, we are so close now. Let us head to the upper village!",
+      "profile": {
+        "rate": 184,
+        "playbackRate": 0.96,
+        "filterFreq": 2500,
+        "gain": 1.02,
+        "label": "Energetic Young Male (Hindi)"
+      }
+    },
+    "M12_opening_0": {
+      "url": "/audio/voices_hi/M12_opening_0.m4a",
+      "speaker": "mechanic",
+      "hi": "तेरे पापा वैसे नहीं थे जैसा लोग समझते थे। वो किसी की जान बचाना चाहते थे।",
+      "en": "Your father was not who people thought. He was trying to protect someone.",
+      "profile": {
+        "rate": 152,
+        "playbackRate": 0.84,
+        "filterFreq": 1600,
+        "gain": 1,
+        "label": "Retired Mechanic (Hindi)"
+      }
+    },
+    "M12_complete_0": {
+      "url": "/audio/voices_hi/M12_complete_0.m4a",
+      "speaker": "arjun",
+      "hi": "इस पुराने रजिस्टर में टूटे पुल के पार वाले शेल्टर का पता है।",
+      "en": "This old logbook has the address of the shelter past the broken bridge.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M13_opening_0": {
+      "url": "/audio/voices_hi/M13_opening_0.m4a",
+      "speaker": "samir",
+      "hi": "अरे भाई, पुल तो टूट चुका है! चलो ऊपर वाले कच्चे रास्ते से निकलते हैं।",
+      "en": "Bro, the bridge is broken! Let us take the upper dirt trail.",
+      "profile": {
+        "rate": 184,
+        "playbackRate": 0.96,
+        "filterFreq": 2500,
+        "gain": 1.02,
+        "label": "Energetic Young Male (Hindi)"
+      }
+    },
+    "M13_complete_0": {
+      "url": "/audio/voices_hi/M13_complete_0.m4a",
+      "speaker": "arjun",
+      "hi": "वो देखो! धुंध के बीच पापा का पुराना शेल्टर दिख रहा है।",
+      "en": "Look there! Dad's old shelter is right through the mist.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M14_opening_0": {
+      "url": "/audio/voices_hi/M14_opening_0.m4a",
+      "speaker": "rohan",
+      "hi": "मेरे प्यारे अर्जुन, डर को कभी अपना रास्ता तय मत करने देना। घर हमेशा इंतज़ार करेगा।",
+      "en": "My dear Arjun, never let fear choose your path. Home will always wait.",
+      "profile": {
+        "rate": 144,
+        "playbackRate": 0.8,
+        "filterFreq": 1450,
+        "gain": 1.05,
+        "label": "Warm Mature Male (Hindi)"
+      }
+    },
+    "M14_opening_1": {
+      "url": "/audio/voices_hi/M14_opening_1.m4a",
+      "speaker": "samir",
+      "hi": "आग जला लेते हैं भाई। आज की रात यहीं पहाड़ों के नीचे बिताते हैं।",
+      "en": "Let us light the bonfire, bro. Spend tonight under the mountain sky.",
+      "profile": {
+        "rate": 184,
+        "playbackRate": 0.96,
+        "filterFreq": 2500,
+        "gain": 1.02,
+        "label": "Energetic Young Male (Hindi)"
+      }
+    },
+    "M14_opening_2": {
+      "url": "/audio/voices_hi/M14_opening_2.m4a",
+      "speaker": "maya",
+      "hi": "कितना शांत है न... तारे, ठंडी हवा, और ये दोस्ती।",
+      "en": "So peaceful, right... stars, cold wind, and this friendship.",
+      "profile": {
+        "rate": 168,
+        "playbackRate": 1.04,
+        "filterFreq": 3200,
+        "gain": 0.98,
+        "label": "Calm Young Female (Hindi)"
+      }
+    },
+    "M14_complete_0": {
+      "url": "/audio/voices_hi/M14_complete_0.m4a",
+      "speaker": "maya",
+      "hi": "अर्जुन! फोटो वाले इंसान का नाम पता चल गया... आज रात हाइवे वाले मोड़ पर मिलो!",
+      "en": "Arjun! I found out who is in the photo... meet me at the highway bend tonight!",
+      "profile": {
+        "rate": 168,
+        "playbackRate": 1.04,
+        "filterFreq": 3200,
+        "gain": 0.98,
+        "label": "Calm Young Female (Hindi)"
+      }
+    },
+    "M15_opening_0": {
+      "url": "/audio/voices_hi/M15_opening_0.m4a",
+      "speaker": "arjun",
+      "hi": "घनी रात, बारिश, और बिजली... बस ये हेडलाइट ही मेरा सहारा है।",
+      "en": "Deep night, rain, and thunder... only this headlight guides me.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M15_complete_0": {
+      "url": "/audio/voices_hi/M15_complete_0.m4a",
+      "speaker": "arjun",
+      "hi": "ज़मीन पर ताज़े टायर के निशान हैं! कोई अभी-अभी यहाँ से गया है।",
+      "en": "Fresh tyre tracks on the floor! Someone just left from here.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M16_opening_0": {
+      "url": "/audio/voices_hi/M16_opening_0.m4a",
+      "speaker": "arjun",
+      "hi": "इस लिफ़ाफ़े पर लिखा है: जहाँ सूरज पहाड़ों से मिलता है।",
+      "en": "On this envelope it reads: Where the sun meets the mountains.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M16_opening_1": {
+      "url": "/audio/voices_hi/M16_opening_1.m4a",
+      "speaker": "maya",
+      "hi": "टाइगर हिल!",
+      "en": "Tiger Hill!",
+      "profile": {
+        "rate": 168,
+        "playbackRate": 1.04,
+        "filterFreq": 3200,
+        "gain": 0.98,
+        "label": "Calm Young Female (Hindi)"
+      }
+    },
+    "M16_complete_0": {
+      "url": "/audio/voices_hi/M16_complete_0.m4a",
+      "speaker": "samir",
+      "hi": "सुबह होने वाली है भाई। चल, टाइगर हिल पहुँचते हैं!",
+      "en": "Sunrise is near, brother. Let us reach Tiger Hill!",
+      "profile": {
+        "rate": 184,
+        "playbackRate": 0.96,
+        "filterFreq": 2500,
+        "gain": 1.02,
+        "label": "Energetic Young Male (Hindi)"
+      }
+    },
+    "M17_opening_0": {
+      "url": "/audio/voices_hi/M17_opening_0.m4a",
+      "speaker": "tenzing",
+      "hi": "तुम बिल्कुल अपने पापा जैसे लगते हो। मेरा नाम तेनज़िंग है।",
+      "en": "You look just like your father. My name is Tenzing.",
+      "profile": {
+        "rate": 130,
+        "playbackRate": 0.75,
+        "filterFreq": 1250,
+        "gain": 1.05,
+        "label": "Elderly Thoughtful Male (Hindi)"
+      }
+    },
+    "M17_opening_1": {
+      "url": "/audio/voices_hi/M17_opening_1.m4a",
+      "speaker": "arjun",
+      "hi": "क्या आप ही उस फोटो में पापा के साथ थे?",
+      "en": "Were you the one beside my father in that photo?",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M17_complete_0": {
+      "url": "/audio/voices_hi/M17_complete_0.m4a",
+      "speaker": "tenzing",
+      "hi": "तेरे पापा तुझे छोड़कर नहीं गए बेटा... वो बस तेरे अच्छे भविष्य के लिए लड़े थे।",
+      "en": "Your father did not leave you, son... he fought for your future.",
+      "profile": {
+        "rate": 130,
+        "playbackRate": 0.75,
+        "filterFreq": 1250,
+        "gain": 1.05,
+        "label": "Elderly Thoughtful Male (Hindi)"
+      }
+    },
+    "M18_opening_0": {
+      "url": "/audio/voices_hi/M18_opening_0.m4a",
+      "speaker": "tenzing",
+      "hi": "उस रात भूस्खलन में रोहन ज़ख्मी हुए थे... पर वो ज़िंदा बचे थे। अनजान लोग उन्हें बाहर इलाज के लिए ले गए।",
+      "en": "Rohan was injured in that landslide... but he survived. Strangers took him away for treatment.",
+      "profile": {
+        "rate": 130,
+        "playbackRate": 0.75,
+        "filterFreq": 1250,
+        "gain": 1.05,
+        "label": "Elderly Thoughtful Male (Hindi)"
+      }
+    },
+    "M18_opening_1": {
+      "url": "/audio/voices_hi/M18_opening_1.m4a",
+      "speaker": "arjun",
+      "hi": "मतलब... मेरे पापा शायद आज भी ज़िंदा हैं?",
+      "en": "You mean... my father might still be alive?",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M18_opening_2": {
+      "url": "/audio/voices_hi/M18_opening_2.m4a",
+      "speaker": "tenzing",
+      "hi": "पता नहीं बेटा... लेकिन मुझे पता है तलाश कहाँ से शुरू करनी है।",
+      "en": "I do not know, son... but I know where the search must begin.",
+      "profile": {
+        "rate": 130,
+        "playbackRate": 0.75,
+        "filterFreq": 1250,
+        "gain": 1.05,
+        "label": "Elderly Thoughtful Male (Hindi)"
+      }
+    },
+    "M18_complete_0": {
+      "url": "/audio/voices_hi/M18_complete_0.m4a",
+      "speaker": "arjun",
+      "hi": "मैं आ रहा हूँ पापा। ये सफ़र अभी ख़त्म नहीं हुआ है!",
+      "en": "I'm coming, Dad. This journey isn't over yet!",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "M18_complete_1": {
+      "url": "/audio/voices_hi/M18_complete_1.m4a",
+      "speaker": "samir",
+      "hi": "तो भाई, आगे का प्लान क्या है?",
+      "en": "So brother, what is the plan next?",
+      "profile": {
+        "rate": 184,
+        "playbackRate": 0.96,
+        "filterFreq": 2500,
+        "gain": 1.02,
+        "label": "Energetic Young Male (Hindi)"
+      }
+    },
+    "M18_complete_2": {
+      "url": "/audio/voices_hi/M18_complete_2.m4a",
+      "speaker": "arjun",
+      "hi": "आगे का रास्ता। चलो निकलते हैं!",
+      "en": "The road ahead. Let us ride!",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "EMERGENCY_HELP_0": {
+      "url": "/audio/voices_hi/EMERGENCY_HELP_0.m4a",
+      "speaker": "arjun",
+      "hi": "भाई, घबराओ मत। मदद आ रही है!",
+      "en": "Brother, don't panic. Help is coming!",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    },
+    "EMERGENCY_HELP_1": {
+      "url": "/audio/voices_hi/EMERGENCY_HELP_1.m4a",
+      "speaker": "mechanic",
+      "hi": "मेरा पैर... बहुत दर्द हो रहा है।",
+      "en": "My leg... it hurts a lot.",
+      "profile": {
+        "rate": 152,
+        "playbackRate": 0.84,
+        "filterFreq": 1600,
+        "gain": 1,
+        "label": "Retired Mechanic (Hindi)"
+      }
+    },
+    "EMERGENCY_HELP_2": {
+      "url": "/audio/voices_hi/EMERGENCY_HELP_2.m4a",
+      "speaker": "arjun",
+      "hi": "हिलना मत, डॉक्टर अभी आते होंगे। मैं यहीं हूँ।",
+      "en": "Don't move, the doctor will be here soon. I'm right here.",
+      "profile": {
+        "rate": 162,
+        "playbackRate": 0.9,
+        "filterFreq": 1900,
+        "gain": 1,
+        "label": "Young Indian Male (Hindi)"
+      }
+    }
+  }
+}
