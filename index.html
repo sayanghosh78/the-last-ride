@@ -4,7 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google-site-verification" content="MT-a4ztpGBIG8mpNNFaXwLhMSjrXI7gw4dREtg4v1xE" />
-  <title>HIMALAYAN RIDE — Darjeeling · Manali · Ladakh</title>
+  <title>THE LAST RIDE – Free 3D Motorcycle Adventure Game Set in Darjeeling</title>
+  <meta name="description" content="Experience THE LAST RIDE, a cinematic 3D motorcycle adventure game inspired by the beautiful mountain roads of Darjeeling, India. Explore, ride and experience an immersive story." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="THE LAST RIDE" />
+  <meta name="keywords" content="THE LAST RIDE, Darjeeling motorcycle game, 3D bike riding game, Himalayan bike game, Three.js racing game, Manali snow bike ride, Ladakh highway game, free browser motorcycle game" />
+  <link rel="canonical" href="https://thelastrideindia.netlify.app/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THE LAST RIDE" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://thelastrideindia.netlify.app/" />
+  <meta property="og:title" content="THE LAST RIDE – Free 3D Motorcycle Adventure Game Set in Darjeeling" />
+  <meta property="og:description" content="Experience THE LAST RIDE, a cinematic 3D motorcycle adventure game inspired by the beautiful mountain roads of Darjeeling, India. Explore, ride and experience an immersive story." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://thelastrideindia.netlify.app/" />
+  <meta name="twitter:title" content="THE LAST RIDE – Free 3D Motorcycle Adventure Game Set in Darjeeling" />
+  <meta name="twitter:description" content="Experience THE LAST RIDE, a cinematic 3D motorcycle adventure game inspired by the beautiful mountain roads of Darjeeling, India. Explore, ride and experience an immersive story." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "THE LAST RIDE",
+      "alternateName": "HIMALAYAN RIDE",
+      "url": "https://thelastrideindia.netlify.app/",
+      "description": "Experience THE LAST RIDE, a cinematic 3D motorcycle adventure game inspired by the beautiful mountain roads of Darjeeling, India. Explore, ride and experience an immersive story.",
+      "genre": ["Adventure", "Racing", "Simulation"],
+      "gamePlatform": ["Web Browser", "Desktop", "Mobile"],
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "playMode": "SinglePlayer",
+      "contentLocation": {
+        "@type": "Place",
+        "name": "Darjeeling, West Bengal, India"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet" />
@@ -15,6 +62,41 @@
     <canvas id="game-canvas"></canvas>
     <div id="hud-root"></div>
   </div>
+
+  <!-- Crawlable semantic overview for search engines and screen readers (preserves full-screen 3D design) -->
+  <section class="sr-only" aria-label="About THE LAST RIDE">
+    <h1>THE LAST RIDE – Free 3D Motorcycle Adventure Game Set in Darjeeling</h1>
+    <p>
+      Experience THE LAST RIDE, a cinematic 3D motorcycle adventure game inspired by the winding mountain roads of
+      Darjeeling, West Bengal, India. Built with Three.js and Web Audio, it runs directly in desktop and mobile
+      web browsers with no downloads required.
+    </p>
+
+    <h2>Locations &amp; Environments</h2>
+    <ul>
+      <li><strong>Darjeeling, West Bengal (1,380–2,590 m):</strong> Ride past lush emerald tea gardens, Lung Ta prayer flags, Batasia Loop, Kanchenjunga sunrise vistas, Ghoom Bazaar, and Darjeeling Town streets.</li>
+      <li><strong>Manali, Himachal Pradesh (2,050–3,978 m):</strong> Carve across snow-covered alpine highways, frosted deodar pine forests, falling snowflakes, Old Manali, and Rohtang Pass in both crisp daylight and starry moonlit night views.</li>
+      <li><strong>Leh–Ladakh (3,524–5,359 m):</strong> Cruise fast high-altitude ochre sandstone canyon highways toward Khardung La Pass under wide open skies.</li>
+    </ul>
+
+    <h2>Motorcycles &amp; Features</h2>
+    <ul>
+      <li>Four rideable bikes: <strong>Jawa 42 Bobber</strong> (334cc Cruiser), <strong>Himalayan 450</strong> (452cc Adventure Tourer with panniers and enhanced snow grip), <strong>Interceptor 650</strong> (648cc Parallel Twin Café Racer), and <strong>Trail MTB 29</strong>.</li>
+      <li>Dynamic Day, Golden Hour, and Starry Night lighting with headlight beams and wet/snowy road reflections.</li>
+      <li>Varied road conditions including smooth highway tarmac, busy mountain town streets, rough gravel bends, broken landslide sections, and snowy patches.</li>
+      <li>Authentic 4-stroke engine and throttle synthesis, suspension physics, gear shifting, mount/dismount walking, and 5 camera views including first-person cockpit and third-person chase camera.</li>
+    </ul>
+
+    <h2>Controls</h2>
+    <ul>
+      <li><strong>Desktop:</strong> W/A/S/D or Arrow keys to ride and steer, Shift to boost, T to toggle Day/Golden/Night, G to switch location, B to swap bikes, C to change camera view, K for ignition, L for headlight, F to mount/dismount, E/Q to shift gears, H for horn, and Esc to pause.</li>
+      <li><strong>Mobile &amp; Tablet:</strong> Responsive on-screen touch controls for Steering (Left/Right), Gas, Brake, NOS Boost, plus tappable HUD buttons for camera, bike, location, time of day, ignition, headlight, horn, and pause.</li>
+    </ul>
+  </section>
+
+  <noscript>
+    <p>Please enable JavaScript to play THE LAST RIDE – Free 3D Motorcycle Adventure Game in your browser.</p>
+  </noscript>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
